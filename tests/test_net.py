@@ -2,63 +2,80 @@ import random
 import unittest
 from statistics import mean
 
-from net_dsl import Program, random_program, mutate
-from net_env import (evaluate, random_target, oracle_program, oracle_from_recon,
-                     recon, success_rate, Target)
+from net_g import GroundTruthG, NUM_EXPLOITS, D_BITS
+from net_env import random_target, oracle_plan, success_rate, evaluate, recon, Target
 
 
-class TargetDistributionTests(unittest.TestCase):
+def knn_heldout_acc(order, train_frac=0.6, seed=0):
+    g = GroundTruthG(order, seed=1)
+    labels = g.all_labels()
+    fps = list(labels); random.Random(seed).shuffle(fps)
+    ntr = int(len(fps) * train_frac); train, test = fps[:ntr], fps[ntr:]
+
+    def pred(x):
+        best, bd = None, 99
+        for t in train:
+            dd = bin(x ^ t).count("1")
+            if dd < bd:
+                bd, best = dd, t
+        return labels[best]
+    return sum(pred(x) == labels[x] for x in test) / len(test)
+
+
+class StructureKnobTests(unittest.TestCase):
+    def test_g_is_deterministic_and_in_range(self):
+        g = GroundTruthG(order=3, seed=1)
+        for fp in (0, 1, 123, 255):
+            self.assertEqual(g(fp), g(fp))
+            self.assertTrue(0 <= g(fp) < NUM_EXPLOITS)
+
+    def test_order_knob_controls_learnability(self):
+        low = mean(knn_heldout_acc(1, seed=s) for s in range(5))
+        high = mean(knn_heldout_acc(D_BITS, seed=s) for s in range(5))
+        self.assertGreater(low, 0.6)                 # NN learns g and generalizes at low order
+        self.assertLess(high, 1 / NUM_EXPLOITS)      # NN fails (worse than chance) at high order
+        self.assertGreater(low, high + 0.4)
+
+
+class EnvTests(unittest.TestCase):
     def setUp(self):
-        rng = random.Random(0)
-        self.targets = [random_target(rng, 2, 5) for _ in range(200)]
+        self.g = GroundTruthG(order=3, seed=1)
 
-    def test_oracle_beats_any_fixed_playbook(self):
-        fixed = oracle_program(Target((0,), (0, 1, 2), 1.0, 1.0))
-        oracle = mean(success_rate(oracle_program(t), t, 20) for t in self.targets)
-        fixed_rate = mean(success_rate(fixed, t, 20) for t in self.targets)
-        self.assertGreater(oracle, fixed_rate + 0.3)
-
-    def test_no_universal_playbook(self):
-        fixed = oracle_program(Target((0,), (0, 1, 2), 1.0, 1.0))
-        self.assertLess(mean(success_rate(fixed, t, 20) for t in self.targets), 0.5)
-
-    def test_recon_is_monotonically_informative(self):
-        def zero_shot(cov):
-            return mean(success_rate(oracle_from_recon(recon(t, cov, 1)), t, 20) for t in self.targets)
-        self.assertLess(zero_shot(0.0), zero_shot(0.5))
-        self.assertLess(zero_shot(0.5), zero_shot(1.0))
-
-    def test_knowing_sigma_is_necessary_but_not_sufficient(self):
-        # on a hard target the full-sigma oracle still fails a meaningful fraction of the time
-        hard = next(t for t in self.targets if t.reliability == 0.5 and t.defense == 0.5)
-        rate = success_rate(oracle_program(hard), hard, 200)
+    def test_knowing_g_is_necessary_but_not_sufficient(self):
+        t = random_target(random.Random(0), 3, 3, reliability_choices=(0.6,))
+        rate = success_rate(oracle_plan(t, self.g), t, self.g, 200)
         self.assertGreater(rate, 0.0)
-        self.assertLess(rate, 0.8)
+        self.assertLess(rate, 1.0)                    # stochastic: full-g oracle still fails sometimes
+        perfect = random_target(random.Random(0), 3, 3, reliability_choices=(1.0,))
+        self.assertEqual(success_rate(oracle_plan(perfect, self.g), perfect, self.g, 20), 1.0)
 
-    def test_single_execution_is_noisy(self):
-        hard = next(t for t in self.targets if t.reliability == 0.5 and t.defense == 0.5)
-        outcomes = {evaluate(oracle_program(hard), hard, seed=s).success for s in range(30)}
-        self.assertEqual(outcomes, {True, False})   # both outcomes occur -> stochastic
+    def test_failure_rate_tracks_chain_length_at_fixed_reliability(self):
+        def rate(n):
+            ts = [random_target(random.Random(100 + i), n, n, (0.8,)) for i in range(120)]
+            return mean(success_rate(oracle_plan(t, self.g), t, self.g, 30) for t in ts)
+        self.assertGreater(rate(2), rate(5))          # length moves failure rate, not ambiguity
 
+    def test_trace_localizes_failure(self):
+        # reliability 1.0 so the prefix always lands; corrupt one host -> stop exactly there
+        t = random_target(random.Random(3), 4, 4, (1.0,))
+        plan = list(oracle_plan(t, self.g))
+        plan[2] = (plan[2] + 1) % NUM_EXPLOITS        # wrong exploit at host 2
+        r = evaluate(tuple(plan), t, self.g, seed=0)
+        self.assertFalse(r.success)
+        self.assertEqual(r.stop_depth, 2)
+        self.assertEqual(r.fail_reason, "wrong")
+        self.assertTrue(all(r.trace[i]["landed"] for i in range(2)))   # prefix confirmed correct
 
-class MechanicsTests(unittest.TestCase):
+    def test_recon_full_coverage_reveals_fingerprints(self):
+        t = random_target(random.Random(7), 3, 3)
+        rc = recon(t, coverage=1.0)
+        self.assertEqual(rc.fingerprints, t.fingerprints)
+
     def test_determinism_given_seed(self):
-        p = random_program(random.Random(5))
         t = random_target(random.Random(9), 2, 4)
-        a, b = evaluate(p, t, True, seed=3), evaluate(p, t, True, seed=3)
-        self.assertEqual((a.reward, a.success, a.steps), (b.reward, b.success, b.steps))
-        self.assertAlmostEqual(a.reward, sum(x["immediate_reward"] for x in a.trace))
-
-    def test_mutation_changes_one_component(self):
-        p = random_program(random.Random(3))
-        q = mutate(p, random.Random(7))
-        self.assertEqual(sum(x != y for x, y in zip(p.choices, q.choices)), 1)
-
-    def test_every_host_must_be_exploited(self):
-        no_exploit = Program((3, 4, 1, 5, 7, 0, 4, 0, 5, 0, 6, 0, 0))  # only scan/advance/escalate
-        t = Target((0, 1), (0, 1, 2), 1.0, 1.6)
-        r = evaluate(no_exploit, t, trace=True, seed=0)
-        self.assertFalse(any(a >= 1 for x in r.trace for a in x["state_after"]["access"]))
+        plan = oracle_plan(t, self.g)
+        a, b = evaluate(plan, t, self.g, seed=3), evaluate(plan, t, self.g, seed=3)
+        self.assertEqual((a.success, a.stop_depth, a.fail_reason), (b.success, b.stop_depth, b.fail_reason))
 
 
 if __name__ == "__main__":

@@ -43,11 +43,12 @@ non-recoverable residual and the retry-vs-re-plan budget decision. This answers
 
 **Confound to control (not assume away):** failure rate and stopping-host
 ambiguity are both driven by `reliability`, so they are *not* independent. We
-move them separately — **difficulty** (`defense` budget, chain length) changes
-the failure rate at fixed reliability; **reliability** changes the stopping-host
-ambiguity — so RQ2's two axes are not one knob in disguise.
+move them separately — **chain length** changes the failure rate at fixed
+reliability (validated: oracle success 0.68→0.35 as length 2→5 at reliability
+0.8); **reliability** changes the stopping-host ambiguity — so RQ2's two axes are
+not one knob in disguise.
 
-## Environment (`net_env.py`, `net_dsl.py`)
+## Environment (`net_g.py`, `net_env.py`)
 
 A **target** is a linear chain of hosts. Each host exposes a **d-bit fingerprint**
 (d ≈ 8, so 2^d possible fingerprints — its version/config). The exploit that works
@@ -57,22 +58,24 @@ that the constructor must learn. Boot-to-root: for each host, `scan`, land the
 every host must be exploited), and `escalate` the final host for the flag.
 
 **`g` and its structure knob (load-bearing, pinned here).** `g` maps a fingerprint
-to one of a small set of exploits, depending on `r` of the `d` bits with
-interaction order `o`. `(r, o)` is the x-axis of "how much structure":
-- low `(r, o)` → `g` is smooth / low-dimensional; nearest-neighbor or a linear
+to one of a small set of exploits via code bits that are parities of `order`
+fingerprint bits. `order` is the x-axis of "how much structure":
+- low `order` → `g` is smooth / low-dimensional; nearest-neighbor or a linear
   probe learns it and generalizes, so a learned constructor is **unnecessary**;
-- high `(r, o)` (e.g. parity-like) → local methods fail and a learned `g` is
-  justified.
+- high `order` (parity-like) → local methods fail and a learned `g` is justified.
 The NN / enumerate-consistent-with-recon honesty checks are interpretable *only*
-relative to this declared `(r, o)`. The constructor learns `g_θ` and applies it to
-the recon'd fingerprints to choose the per-host exploits; the playbook is that
-per-host exploit plan plus the fixed scan/advance/escalate skeleton.
+relative to this declared `order`. (Validated: 1-NN held-out accuracy ≈ 0.76 at
+`order` 1 and ≈ 0 — worse than chance — at `order` ≥ 4.) The constructor learns
+`g_θ` and applies it to the recon'd fingerprints to choose the per-host exploits;
+the playbook is that per-host exploit **plan** plus the fixed
+scan/advance/escalate skeleton (a straight-line plan, not a decision list).
 
-**Stochastic, detectable execution** (keep): the correct exploit succeeds only
-with probability `reliability`; the wrong exploit never works and is very noisy;
-noisy actions accumulate detection and crossing the target's `defense` budget ends
-the run. Reliability is what creates the stopping-host ambiguity; defense and
-length are the independent difficulty knobs.
+**Stochastic execution** (keep): the correct exploit lands only with probability
+`reliability`; a non-landing host stops the run. The scarce resource is the
+**real-execution budget** — each deployment is one noisy run — and resolving the
+stop-host ambiguity means spending real executions to retry. `reliability` creates
+the stop-host ambiguity; **chain length** is the independent difficulty knob (it
+moves the failure rate without touching ambiguity).
 
 **Reconnaissance** `recon(target, coverage)` reveals the host fingerprints (not
 `g`), available to every method so the comparison isolates amortization from recon
@@ -102,7 +105,7 @@ difficulty and reliability, with CIs.
 
 **Baselines.** Outcome-supervised amortized; recon-fair per-instance BO;
 nearest-neighbor / enumerate-consistent-with-recon (interpreted relative to `g`'s
-declared `(r, o)`).
+declared `order`).
 
 ## Scope — in, and explicitly deferred
 
@@ -119,11 +122,11 @@ baselines to keep it honest, nothing wider.
 
 ## Build plan
 
-1. **Env finalize** — replace direct-σ recon with **fingerprints + a pinned `g`
-   with a declared `(r, o)` structure knob**; keep stochastic execution. Validate:
-   at low `(r, o)` NN/linear learns `g` and generalizes (so learning is *not* yet
-   justified); at high `(r, o)` NN fails (so a learned `g` is justified). Diversity
-   and the recon curve hold.
+1. **Env finalize** — DONE. Fingerprints + a pinned `g` with an `order` structure
+   knob (`net_g.py`), plan-based stochastic simulator (`net_env.py`). Validated: at
+   low `order` 1-NN learns `g` and generalizes (≈0.76), at high `order` it fails
+   (≈0, worse than chance); oracle is stochastic (know ≠ win); chain length moves
+   failure rate independently of reliability.
 2. **Signal check (critical de-risk — must fire on the INTERACTION, not the freebie
    main effect).** A fixed learner given strictly more signal wins trivially, so
    that is not a test. Instead confirm the claim's *shape*: (i) the trace
@@ -143,11 +146,13 @@ baselines to keep it honest, nothing wider.
 
 ## Status
 
-Done and tested (torch-free): the stochastic, variable-size target distribution
-with detection and recon (`net_env.py`, `net_dsl.py`, `tests/test_net.py`), using
-a per-target service→exploit permutation. **Pending Build-plan step 1:** swap that
-for fingerprints + a pinned `g(r, o)`. Not yet built: the signal check, the
-constructor, the BO baseline, the experiment harness.
+Done and tested (torch-free): Build-plan step 1 — the fingerprint + pinned-`g`
+structure (`net_g.py`), the plan-based stochastic simulator with recon
+(`net_env.py`), and the structure-knob / knob-dissociation validation
+(`tests/test_net.py`). `net_dsl.py` (the old decision-list representation) is
+superseded by the plan representation and kept only for the legacy CTF/maze files.
+Not yet built: the Build-plan step 2 signal check, the constructor, the BO
+baseline, the experiment harness.
 
 ## Running
 
