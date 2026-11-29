@@ -15,105 +15,139 @@ separate stretch goal, not part of the core result.
 
 ## Thesis (the one claim this paper makes)
 
-The playbook is a deterministic, known artifact, so a **successful** run already
-implies every exploit it chose was correct — you recover all per-host positive
-labels from the outcome alone, no trace needed. The execution trace adds
-information **only on failure**: it is a *stopping-depth* observation that
-confirms the exploits before the break and localizes the suspect to one host.
+The playbook is deterministic and known, so on a **successful** run the outcome
+alone already recovers every per-host label: every exploit it chose landed, and
+landing implies correct (the wrong exploit never works). Outcome-only supervision
+also uses **failed** runs — but only as a weak label ("the chosen sequence failed
+somewhere"). The trace's edge is a **lower-variance, better-localized failure
+label**: on a failed run it confirms the chosen exploits up to the stopping host
+as correct and pins the single suspect host.
 
-So the value of the trace is **failure localization**, and the trace advantage is
-proportional to the **failure rate** — large early in training and on hard
-targets, shrinking as the constructor improves. A second axis is
-label-recoverability: when a failed exploit is ambiguous (wrong exploit vs. a
-correct exploit that misfired, i.e. the low-reliability regime), the trace cannot
-resolve it in hindsight; only spending detection budget to retry can. That
-non-recoverable residual is where reinforcement learning is actually required.
+So the claim is **not** "trace-supervised beats outcome-supervised." It is that
+failure localization carries a measurable amount of per-execution information, and
+the research question is **how much, and in which regime.** Because a well-trained
+constructor fails rarely, that benefit is largest early in training and on hard
+targets and **shrinks as the constructor improves** — that shrinkage is the
+predicted *shape* of the effect, not its disappearance.
 
-**The method is trace-bootstrapped:** supervise the hindsight-recoverable
-decisions (an auxiliary loss / learned baseline that cuts policy-gradient
-variance) and reserve the policy gradient for the non-recoverable residual and
-the budget-allocation (retry vs. re-plan) decision. This answers "why RL, not
-supervised learning" without needing a branching topology.
+The localization is tight: the prefix is cleanly confirmed (landing ⇒ correct),
+and the only residual ambiguity is the **single stopping host** — wrong exploit
+vs. a correct exploit that misfired. That ambiguity is non-recoverable in
+hindsight and is the one place reinforcement learning is actually required:
+resolving it means spending detection budget to retry, versus re-planning around
+the host. So the method is **trace-bootstrapped** — supervise the
+hindsight-recoverable decisions (an auxiliary loss / learned baseline that cuts
+policy-gradient variance), and reserve the policy gradient for the
+non-recoverable residual and the retry-vs-re-plan budget decision. This answers
+"why RL, not supervised learning" without needing a branching topology.
+
+**Confound to control (not assume away):** failure rate and stopping-host
+ambiguity are both driven by `reliability`, so they are *not* independent. We
+move them separately — **difficulty** (`defense` budget, chain length) changes
+the failure rate at fixed reliability; **reliability** changes the stopping-host
+ambiguity — so RQ2's two axes are not one knob in disguise.
 
 ## Environment (`net_env.py`, `net_dsl.py`)
 
-A **target** is a linear chain of hosts, each running a service with an observable
-**fingerprint**. The exploit that works on a host is `g(fingerprint)`, a
-structured latent mapping shared across the distribution — so learning `g` is a
-real generalization problem, not a small lookup. Boot-to-root objective: for each
-host, `scan`, land the `g`-correct `exploit`, `advance` (a shell grants
-reachability to the next host, so every host must be exploited), and `escalate`
-the final host for the flag.
+A **target** is a linear chain of hosts. Each host exposes a **d-bit fingerprint**
+(d ≈ 8, so 2^d possible fingerprints — its version/config). The exploit that works
+on a host is `g(fingerprint)`, a function **fixed across the whole distribution**
+that the constructor must learn. Boot-to-root: for each host, `scan`, land the
+`g`-correct `exploit`, `advance` (a shell grants reachability to the next host, so
+every host must be exploited), and `escalate` the final host for the flag.
 
-Execution is **stochastic and detectable**, so knowing the right exploit is
-necessary but not sufficient: the correct exploit succeeds only with probability
-`reliability`; the wrong exploit never works and is very noisy; noisy actions
-accumulate detection and crossing the target's `defense` budget ends the run.
-This is what creates the ambiguous (non-recoverable) residual.
+**`g` and its structure knob (load-bearing, pinned here).** `g` maps a fingerprint
+to one of a small set of exploits, depending on `r` of the `d` bits with
+interaction order `o`. `(r, o)` is the x-axis of "how much structure":
+- low `(r, o)` → `g` is smooth / low-dimensional; nearest-neighbor or a linear
+  probe learns it and generalizes, so a learned constructor is **unnecessary**;
+- high `(r, o)` (e.g. parity-like) → local methods fail and a learned `g` is
+  justified.
+The NN / enumerate-consistent-with-recon honesty checks are interpretable *only*
+relative to this declared `(r, o)`. The constructor learns `g_θ` and applies it to
+the recon'd fingerprints to choose the per-host exploits; the playbook is that
+per-host exploit plan plus the fixed scan/advance/escalate skeleton.
+
+**Stochastic, detectable execution** (keep): the correct exploit succeeds only
+with probability `reliability`; the wrong exploit never works and is very noisy;
+noisy actions accumulate detection and crossing the target's `defense` budget ends
+the run. Reliability is what creates the stopping-host ambiguity; defense and
+length are the independent difficulty knobs.
 
 **Reconnaissance** `recon(target, coverage)` reveals the host fingerprints (not
-`g`), and is available to every method so the comparison isolates amortization
-from recon access.
+`g`), available to every method so the comparison isolates amortization from recon
+access.
 
 ## Research questions
 
-- **RQ1 (the claim).** Does trace-supervised amortized construction reach
-  *certified success* on new targets with fewer **real executions** than
-  outcome-supervised construction — and than recon-fair per-instance Bayesian
-  optimization (with nearest-neighbor / enumerate-consistent-with-recon as
-  honesty checks)?
-- **RQ2 (the interaction, surprising either way).** The trace advantage tracks
-  the **failure rate** (training stage, target difficulty) and narrows or inverts
-  with **reliability** (ambiguous labels). The failure-rate axis is primary.
+- **RQ1 — magnitude and regime of the localization benefit (not a bare win).**
+  How large is the reduction in **find-cost** (real executions until the method
+  holds a target-solving playbook) from trace-supervised vs. outcome-supervised
+  construction, and in which regime (failure rate, difficulty) does it matter?
+  Against recon-fair per-instance Bayesian optimization, with NN /
+  enumerate-consistent-with-recon as honesty checks.
+- **RQ2 — the interaction (surprising either way).** The benefit **tracks the
+  failure rate** (training stage, difficulty) and **narrows as stopping-host
+  labels become ambiguous** (low reliability). We move difficulty and reliability
+  separately to dissociate the two.
 
-**Metric.** Real executions until **certified success**: executions until the
-method certifies true success-probability ≥ τ at confidence 1−δ (verification
-cost included, because a single run is noisy). Reported as distributions over
-held-out targets with confidence intervals, stratified by difficulty.
+**Metric — decomposed, not bundled.** Split real executions into **find-cost**
+(executions until the method holds a playbook with true success-prob ≥ τ) and
+**verify-cost** (executions to certify ≥ τ at confidence 1−δ). The localization
+effect lives in **find-cost**; verify-cost is paid equally by both arms and is
+reported separately so it does not dilute the effect. Cap the per-target budget
+and report **censored** — boundary targets whose true prob ≈ τ have diverging
+verify-cost and must not dominate. Primary metric: find-cost, stratified by
+difficulty and reliability, with CIs.
 
 **Baselines.** Outcome-supervised amortized; recon-fair per-instance BO;
-nearest-neighbor / enumerate-consistent-with-recon.
+nearest-neighbor / enumerate-consistent-with-recon (interpreted relative to `g`'s
+declared `(r, o)`).
 
 ## Scope — in, and explicitly deferred
 
-In scope (this paper): RQ1, the failure-rate / reliability interaction, the
-trace-bootstrapped method, and the baselines above, on the linear-chain
-environment with iid train/test targets (honestly: this tests interpolation to
-unseen fingerprints, not distribution shift).
+In scope: RQ1, the failure-rate / reliability interaction, the trace-bootstrapped
+method, and the baselines, on the linear-chain environment with iid train/test
+targets (honestly: this tests interpolation to unseen fingerprints, not
+distribution shift).
 
-Deferred to future work (do **not** build for this paper):
-
-- Distribution-shift / extrapolation holdouts.
-- Branching topology (where "chaining" and richer structural traces become real).
-- A full hybrid method beyond trace-bootstrapping; a scalar-vs-trace surrogate
-  framing; a 2×2 design as a headline.
-
-The discipline rule: one claim, the baselines to keep it honest, nothing wider.
+Deferred to future work (do **not** build for this paper): distribution-shift /
+extrapolation holdouts; branching topology (where "chaining" and richer structural
+traces become real); a full hybrid method beyond trace-bootstrapping; a
+scalar-vs-trace surrogate framing; a 2×2 design as a headline. One claim, the
+baselines to keep it honest, nothing wider.
 
 ## Build plan
 
-1. **Env finalize** — replace direct-σ recon with fingerprints + latent `g`; keep
-   stochastic execution. Validate: `g` is learnable and generalizes to unseen
-   fingerprints (a lookup/NN does not trivially match a learned `g`); diversity
+1. **Env finalize** — replace direct-σ recon with **fingerprints + a pinned `g`
+   with a declared `(r, o)` structure knob**; keep stochastic execution. Validate:
+   at low `(r, o)` NN/linear learns `g` and generalizes (so learning is *not* yet
+   justified); at high `(r, o)` NN fails (so a learned `g` is justified). Diversity
    and the recon curve hold.
-2. **Signal check (critical de-risk, before any RL)** — with a simple fixed
-   learner, confirm hindsight failure labels speed up learning `g` over
-   outcome-only, and that the gap tracks the failure rate. If this does not show,
-   the claim is dead; find out first.
+2. **Signal check (critical de-risk — must fire on the INTERACTION, not the freebie
+   main effect).** A fixed learner given strictly more signal wins trivially, so
+   that is not a test. Instead confirm the claim's *shape*: (i) the trace
+   find-cost advantage **scales with failure rate** (sweep difficulty at fixed
+   reliability; the gap grows with failure rate and collapses toward zero as
+   failure rate → 0), and (ii) it **narrows at low reliability** (sweep
+   reliability; stopping-host ambiguity erodes the advantage). If the gap is flat
+   in failure rate, or does not narrow with reliability, the interesting result is
+   dead even though "trace beats outcome" is technically true — stop here.
 3. **Trace-bootstrapped constructor + outcome-only twin** — policy-gradient
    constructor; the auxiliary trace loss is the *only* difference between arms.
    Dense shaped reward, learned baseline, fixed rollouts-per-reward.
 4. **Baselines** — recon-fair BO; NN / enumerate.
-5. **Experiment** — RQ1 + the interaction; stratified, with CIs.
+5. **Experiment** — RQ1 (find-cost; verify-cost reported separately) + the
+   interaction; stratified, with CIs, budget-capped and censored.
 6. **Write-up** — six pages, one claim.
 
 ## Status
 
-Done and tested (torch-free): the stochastic, service-typed, variable-size target
-distribution with detection and recon (`net_env.py`, `net_dsl.py`,
-`tests/test_net.py`). **Pending Build-plan step 1:** the fingerprint + latent-`g`
-swap. Not yet built: the signal check, the constructor, the BO baseline, the
-experiment harness.
+Done and tested (torch-free): the stochastic, variable-size target distribution
+with detection and recon (`net_env.py`, `net_dsl.py`, `tests/test_net.py`), using
+a per-target service→exploit permutation. **Pending Build-plan step 1:** swap that
+for fingerprints + a pinned `g(r, o)`. Not yet built: the signal check, the
+constructor, the BO baseline, the experiment harness.
 
 ## Running
 
