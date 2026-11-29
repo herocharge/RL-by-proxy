@@ -1,0 +1,32 @@
+{
+  "hosts": 3,
+  "reference_program": "4-0-5-1-6-3-3-2-0",
+  "reference_text": "IF not_scanned_here -> scan\nIF not_shell_here -> exploit\nIF not_root_here -> escalate\nIF have_usable_cred -> use_cred\nELSE -> scan",
+  "reference_reward": 1.582,
+  "reference_success": true,
+  "reference_steps": 9,
+  "reference_checkpoints": 3,
+  "deterministic": true,
+  "small_programs": {
+    "1": {
+      "enumerated": 128,
+      "successful": 0,
+      "best_reward": -0.0
+    },
+    "2": {
+      "enumerated": 4096,
+      "successful": 0,
+      "best_reward": 0.2
+    }
+  }
+}
+{
+  "programs_enumerated": 4194304,
+  "goal_reaching_programs": 860,
+  "goal_reaching_fraction": 0.00020503997802734375,
+  "best_reward": 1.586,
+  "example_best_program": "2-2-1-3-0-1-0-0-0",
+  "checkpoint_plateau_0p4": 382,
+  "plateau_over_goal_ratio": 0.4441860465116279,
+  "runtime_seconds": 599.3716642079999
+}

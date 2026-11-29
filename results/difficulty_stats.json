@@ -1,0 +1,18 @@
+{
+  "programs_enumerated": 314928,
+  "goal_reaching_programs": 324,
+  "goal_reaching_fraction": 0.00102880658436214,
+  "best_reward": 1.558,
+  "best_program": "0-0-0-0-4-1-2-2-1",
+  "plateau_0p4_programs": 16290,
+  "plateau_fraction": 0.05172610882487426,
+  "plateau_over_goal_ratio": 50.27777777777778,
+  "mean_reward": -0.14389277549154092,
+  "random_search_success_prob": {
+    "25": 0.02540512214802182,
+    "100": 0.09781313855593443,
+    "500": 0.40230105279092343,
+    "2000": 0.8723767019613149
+  },
+  "expected_draws_to_first_success": 972
+}
