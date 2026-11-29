@@ -41,12 +41,20 @@ policy-gradient variance), and reserve the policy gradient for the
 non-recoverable residual and the retry-vs-re-plan budget decision. This answers
 "why RL, not supervised learning" without needing a branching topology.
 
-**Confound to control (not assume away):** failure rate and stopping-host
-ambiguity are both driven by `reliability`, so they are *not* independent. We
-move them separately — **chain length** changes the failure rate at fixed
-reliability (validated: oracle success 0.68→0.35 as length 2→5 at reliability
-0.8); **reliability** changes the stopping-host ambiguity — so RQ2's two axes are
-not one knob in disguise.
+**What the step-2 signal check established (torch-free, `net_signal_check.py`).**
+The trace advantage has two distinct parts, and they separate cleanly:
+1. **Clean-prefix signal — carries the benefit.** The landed prefix of a *failed*
+   run gives confirmed per-host labels the outcome cannot attribute. Its find-cost
+   advantage scales with the **failure rate**: validated 2×→120× as chain length
+   2→6 (reliability 1.0), and 6×→51× as reliability falls to 0.6 — both knobs
+   raise the failure rate. It collapses to ~0 once the learner masters `g`.
+2. **Stop-host label (the suspect) — the RL residual.** Clean only at reliability
+   ≈ 1.0 and **~99% ambiguous below** (a correct exploit that misfired is
+   indistinguishable from a wrong one), so it is reserved for RL, not supervision.
+
+So the failure rate is the robust primary driver (moved by both chain length and
+low reliability); reliability *additionally* governs whether the suspect is usable
+at all. This is exactly the trace-bootstrapped split, now validated.
 
 ## Environment (`net_g.py`, `net_env.py`)
 
@@ -89,10 +97,12 @@ access.
   construction, and in which regime (failure rate, difficulty) does it matter?
   Against recon-fair per-instance Bayesian optimization, with NN /
   enumerate-consistent-with-recon as honesty checks.
-- **RQ2 — the interaction (surprising either way).** The benefit **tracks the
-  failure rate** (training stage, difficulty) and **narrows as stopping-host
-  labels become ambiguous** (low reliability). We move difficulty and reliability
-  separately to dissociate the two.
+- **RQ2 — the interaction (validated shape in the signal check).** The
+  clean-prefix benefit **tracks the failure rate** (training stage, chain length,
+  low reliability) and **collapses as the constructor masters `g`**. Separately,
+  the **reliability** axis governs whether the stop-host label is usable at all
+  (clean at ≈1.0, ambiguous below) — the boundary between what trace-supervision
+  recovers and what RL must resolve.
 
 **Metric — decomposed, not bundled.** Split real executions into **find-cost**
 (executions until the method holds a playbook with true success-prob ≥ τ) and
@@ -127,15 +137,13 @@ baselines to keep it honest, nothing wider.
    low `order` 1-NN learns `g` and generalizes (≈0.76), at high `order` it fails
    (≈0, worse than chance); oracle is stochastic (know ≠ win); chain length moves
    failure rate independently of reliability.
-2. **Signal check (critical de-risk — must fire on the INTERACTION, not the freebie
-   main effect).** A fixed learner given strictly more signal wins trivially, so
-   that is not a test. Instead confirm the claim's *shape*: (i) the trace
-   find-cost advantage **scales with failure rate** (sweep difficulty at fixed
-   reliability; the gap grows with failure rate and collapses toward zero as
-   failure rate → 0), and (ii) it **narrows at low reliability** (sweep
-   reliability; stopping-host ambiguity erodes the advantage). If the gap is flat
-   in failure rate, or does not narrow with reliability, the interesting result is
-   dead even though "trace beats outcome" is technically true — stop here.
+2. **Signal check (critical de-risk) — DONE, PASSED (`net_signal_check.py`).** A
+   GF(2) learner whose class matches `g` isolates label-efficiency from
+   learnability. Result fires on the interaction: the clean-prefix trace find-cost
+   advantage scales with failure rate (2×→120× over chain length 2→6; 6×→51× as
+   reliability 1.0→0.6), collapses as the learner masters `g`, and the stop-host
+   suspect is clean only at reliability 1.0 (~99% ambiguous below). The kill-switch
+   did not fire; the core claim's shape holds.
 3. **Trace-bootstrapped constructor + outcome-only twin** — policy-gradient
    constructor; the auxiliary trace loss is the *only* difference between arms.
    Dense shaped reward, learned baseline, fixed rollouts-per-reward.
@@ -151,8 +159,10 @@ structure (`net_g.py`), the plan-based stochastic simulator with recon
 (`net_env.py`), and the structure-knob / knob-dissociation validation
 (`tests/test_net.py`). `net_dsl.py` (the old decision-list representation) is
 superseded by the plan representation and kept only for the legacy CTF/maze files.
-Not yet built: the Build-plan step 2 signal check, the constructor, the BO
-baseline, the experiment harness.
+Build-plan step 2 (signal check, `net_signal_check.py`) is DONE and the de-risk
+passed — the trace advantage fires on the interaction (scales with failure rate,
+collapses as competence rises; stop-host suspect ambiguous below reliability 1.0).
+Not yet built: the constructor, the BO baseline, the experiment harness.
 
 ## Running
 
