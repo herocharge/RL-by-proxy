@@ -10,6 +10,8 @@
 - `capped_study.py`, `plot_capped.py`, `frozen_reinforce_check.py`: evaluator-call-capped study and learning check.
 - `world_model.py`, `model_planners.py`, `model_based_study.py`: observable-trace model and CEM, beam, UCT planners.
 - `depth_cem_control.py`, `plot_model_based.py`: direct-depth control and model-based study figures.
+- `evidence/`: a separate stateful benchmark with visible evidence, ordered
+  prerequisites, alternate routes, and one shared two-condition-rule policy.
 
 From the repository root, use `python -m ctf.experiment validate` or
 `python -m ctf.baseline_study reproduce`. The four `ctf_*.py` files at the root
@@ -43,3 +45,7 @@ For an online trace-model comparison, run `python -m ctf.model_based_study`.
 Its per-seed thinking-time pool is set by `--thinking-seconds`; the real
 evaluator-call cap is set separately by `--calls`. See
 `results/ctf_model_based/report.md` for the held-out comparison and controls.
+
+The evidence-driven benchmark is independent of those completed studies. Run
+`python -m ctf.evidence.validation` for a feasibility check, then see
+`ctf/evidence/README.md` for the interface and mechanics.

@@ -1,0 +1,29 @@
+{
+  "hosts": [
+    12,
+    24
+  ],
+  "instance_seeds": [
+    0
+  ],
+  "optimizer_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "reward_modes": [
+    "terminal",
+    "milestones"
+  ],
+  "methods": [
+    "random",
+    "sideways_hill"
+  ],
+  "evaluator_call_cap": 1000,
+  "restart_after": 30,
+  "constructor": "structured 13-slot shared evidence policy",
+  "success": "evaluator success flag",
+  "confidence_interval": "95% Wilson"
+}

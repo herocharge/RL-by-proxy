@@ -72,6 +72,10 @@ constructor needs `torch`. Dependencies are in `requirements.txt`.
   `ctf.model_based_study` tests an observable-trace world model with standard
   nonlearned planners and a per-seed thinking-time pool; see
   `results/ctf_model_based/report.md`.
+  `ctf.evidence` is a separate deterministic benchmark with visible evidence,
+  ordered prerequisites, alternative routes, and a compact shared DSL. See
+  `ctf/evidence/README.md` and the exploratory search calibration in
+  `results/ctf_evidence_pilot/report.md`. No surrogate comparison has been run.
 - `experiment.py`, `environment.py`, `dsl.py`, `reinforce.py`, `baselines.py`,
   `plot.py`, `validate_full_space.py`, `difficulty_analysis.py`, `results/` —
   the original fixed-maze baseline experiment.
