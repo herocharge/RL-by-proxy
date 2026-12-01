@@ -1,8 +1,9 @@
 import unittest
 
-from ctf_dsl import Program, random_program, mutate
-from ctf_env import evaluate, REFERENCE
-from ctf_credit import per_rule_values, TOKEN_RULE, fired_rule
+from ctf.dsl import Program, random_program, mutate
+from ctf.env import evaluate
+from ctf.validation import REFERENCE
+from ctf.credit import per_rule_values, TOKEN_RULE, fired_rule
 
 
 class CtfEnvTests(unittest.TestCase):

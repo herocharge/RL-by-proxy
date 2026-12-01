@@ -1,0 +1,116 @@
+{
+  "evaluator_call_cap": 2000,
+  "seconds_per_method_seed": null,
+  "hosts": [
+    12,
+    24
+  ],
+  "reward_modes": [
+    "late",
+    "periodic",
+    "dense"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "methods": [
+    "random",
+    "hill",
+    "reinforce",
+    "hill_sideways",
+    "cem",
+    "behavior_random"
+  ],
+  "thresholds": [
+    100,
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "reward_total": 0.4,
+  "checkpoints": {
+    "12": {
+      "late": [
+        10
+      ],
+      "periodic": [
+        2,
+        5,
+        8,
+        10
+      ],
+      "dense": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "24": {
+      "late": [
+        22
+      ],
+      "periodic": [
+        2,
+        5,
+        8,
+        11,
+        14,
+        17,
+        20,
+        22
+      ],
+      "dense": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    }
+  },
+  "step_limit": {
+    "12": 100,
+    "24": 100
+  },
+  "restart_after_failures": 30,
+  "cem_batch_size": 64,
+  "cem_elite_fraction": 0.2,
+  "cem_uniform_smoothing": 0.1,
+  "behavior_grouping": "recomputed and included in each method-seed wall time",
+  "accounting": "every actual evaluator call counts, including repeats and training",
+  "clock": "time.perf_counter around each complete run; no wall-clock limit",
+  "confidence_interval": "two-sided 95% Wilson score",
+  "python": "3.11.14"
+}

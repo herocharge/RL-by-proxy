@@ -55,7 +55,23 @@ constructor needs `torch`. Dependencies are in `requirements.txt`.
 - `net_g.py`, `net_env.py`, `net_dsl.py` — the environment and representation.
 - `net_signal_check.py`, `net_constructor.py`, `net_deploy_diagnostic.py`,
   `net_amortized_vs_cold.py` — the experiments.
-- `ctf_*.py` — an earlier fixed three-host boot-to-root task (credit-assignment demo).
+- `ctf/` — the earlier three-host boot-to-root task, now configurable as a
+  longer deterministic chain. Its simulator, DSL,
+  search methods, validation, and study runner live together there. Small root
+  entry points preserve the earlier CTF commands and core imports. Study results
+  are in `results/ctf_baseline_study/`. Run `python -m ctf.experiment validate`
+  for a feasibility check. Run
+  `python -m ctf.experiment run --budget 500 --seeds 0 1 2 3 4` for the
+  committed three-method comparison. Validation is not run implicitly.
+  `ctf.scaling_study` runs the seven baselines against longer chains with a
+  per-run wall-time limit; see `results/ctf_scaling/report.md` for plots.
+  `ctf.reward_sparsity_study` compares deeper checkpoint spacing at a fixed
+  added reward total; see `results/ctf_reward_sparsity/report.md`.
+  `ctf.capped_study` compares the methods under a 2,000-evaluator-call ceiling
+  with no time limit; see `results/ctf_call_capped/report.md`.
+  `ctf.model_based_study` tests an observable-trace world model with standard
+  nonlearned planners and a per-seed thinking-time pool; see
+  `results/ctf_model_based/report.md`.
 - `experiment.py`, `environment.py`, `dsl.py`, `reinforce.py`, `baselines.py`,
   `plot.py`, `validate_full_space.py`, `difficulty_analysis.py`, `results/` —
   the original fixed-maze baseline experiment.

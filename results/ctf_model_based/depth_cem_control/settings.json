@@ -1,0 +1,26 @@
+{
+  "calls": 2000,
+  "hosts": [
+    12,
+    24
+  ],
+  "mode": "periodic",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "method": "depth_cem",
+  "score": "furthest_host + 2*success + 0.02*return",
+  "behavior_deduplication": true,
+  "cem_batch_size": 64,
+  "cem_elite_fraction": 0.2,
+  "cem_uniform_smoothing": 0.1,
+  "wall_time_limit": null
+}

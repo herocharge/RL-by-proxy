@@ -1,0 +1,26 @@
+{
+  "note": "Exploratory no-wall-limit attempts manually interrupted; not part of the six-method success fractions.",
+  "method": "hill_trace_cache",
+  "reward_mode": "periodic",
+  "seed": 0,
+  "evaluator_call_ceiling": 2000,
+  "attempts": [
+    {
+      "hosts": 12,
+      "first_success_evaluator_call": 68,
+      "first_success_candidate_proposals": 239245,
+      "first_success_seconds": 1.22,
+      "interrupted_at_evaluator_calls": 231,
+      "interrupted_at_candidate_proposals": 13177554,
+      "total_wall_seconds": 70.70
+    },
+    {
+      "hosts": 24,
+      "first_success_evaluator_call": null,
+      "best_furthest_host": 9,
+      "interrupted_at_evaluator_calls": 121,
+      "interrupted_at_candidate_proposals": 9790143,
+      "total_wall_seconds": 95.62
+    }
+  ]
+}

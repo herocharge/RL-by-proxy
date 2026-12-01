@@ -1,0 +1,3 @@
+hosts,method,seeds,solved,fraction,ci95_lower,ci95_upper,median_best_depth,median_evaluator_calls,median_candidate_proposals,median_wall_seconds
+12,depth_cem,9,0,0.0,0.0,0.2991450484195441,3,2000,2000,0.27017283299937844
+24,depth_cem,9,0,0.0,0.0,0.2991450484195441,6,2000,2000,0.4180173750501126

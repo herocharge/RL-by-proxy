@@ -1,0 +1,35 @@
+{
+  "seconds_per_method_seed": 3.0,
+  "hosts": [
+    3,
+    6,
+    12,
+    24
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "random",
+    "hill",
+    "reinforce",
+    "hill_sideways",
+    "cem",
+    "behavior_random",
+    "hill_trace_cache"
+  ],
+  "hosts_per_program_segment": 3,
+  "step_limit": {
+    "3": 100,
+    "6": 100,
+    "12": 100,
+    "24": 100
+  },
+  "behavior_grouping": "recomputed and included in each behavior_random time cap",
+  "clock": "time.perf_counter; one in-progress evaluation may finish just after deadline",
+  "python": "3.11.14"
+}

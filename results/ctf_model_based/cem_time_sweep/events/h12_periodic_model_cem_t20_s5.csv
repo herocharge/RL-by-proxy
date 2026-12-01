@@ -1,0 +1,4 @@
+evaluator_calls,thinking_seconds,total_wall_seconds,best_furthest_host,best_return,success,model_episodes,model_queries
+33,0.3290947878267616,0.3431939580477774,1,0.2,False,33,6594
+50,0.3311083703301847,0.3510177079588175,3,0.5,False,50,6594
+97,0.9851000742055476,1.0237887499388307,11,1.934,True,97,16020

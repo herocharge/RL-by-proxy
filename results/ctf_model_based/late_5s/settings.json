@@ -1,0 +1,45 @@
+{
+  "evaluator_call_cap": 2000,
+  "thinking_time_pool_seconds": [
+    5.0
+  ],
+  "hosts": [
+    12,
+    24
+  ],
+  "reward_modes": [
+    "late"
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "methods": [
+    "model_cem"
+  ],
+  "bootstrap_evaluations": 32,
+  "real_batch_size": 32,
+  "thresholds": [
+    100,
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "surrogate": "empirical observable one-step trace model with history/role backoff",
+  "surrogate_inputs": "host passed to policy; four observation bits; chosen action; previous observation/action; reward; termination",
+  "surrogate_excludes": "access arrays, credentials, transition source, validation reference, census",
+  "planning_time": "per-seed pool counts model updates, model rollouts, and candidate generation; excludes actual evaluator time",
+  "model_cem_batch_size": 64,
+  "model_cem_elite_fraction": 0.2,
+  "model_cem_uniform_smoothing": 0.1,
+  "confidence_interval": "two-sided 95% Wilson score",
+  "python": "3.11.14"
+}

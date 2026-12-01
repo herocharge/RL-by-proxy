@@ -1,0 +1,97 @@
+{
+  "seconds_per_method_seed": 3.0,
+  "hosts": [
+    12,
+    24
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "random",
+    "hill",
+    "reinforce",
+    "hill_sideways",
+    "cem",
+    "behavior_random",
+    "hill_trace_cache"
+  ],
+  "reward_modes": [
+    "none",
+    "late",
+    "periodic",
+    "dense"
+  ],
+  "deep_reward_total": 0.4,
+  "baseline_sparse_results": "/Users/herocharge/cmu/rl/project/results/ctf_scaling",
+  "baseline_note": "none has no deeper bonus; other modes share 0.4 total deeper reward",
+  "checkpoints": {
+    "12": {
+      "none": [],
+      "late": [
+        10
+      ],
+      "periodic": [
+        2,
+        5,
+        8,
+        10
+      ],
+      "dense": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "24": {
+      "none": [],
+      "late": [
+        22
+      ],
+      "periodic": [
+        2,
+        5,
+        8,
+        11,
+        14,
+        17,
+        20,
+        22
+      ],
+      "dense": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    }
+  },
+  "python": "3.11.14"
+}

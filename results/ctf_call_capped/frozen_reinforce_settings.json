@@ -1,0 +1,23 @@
+{
+  "calls": 2000,
+  "hosts": [
+    12,
+    24
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "reward_mode": "periodic",
+  "parameter_updates": false,
+  "wall_time_limit": null,
+  "observation": "same initialized REINFORCE sampler, no optimizer steps"
+}

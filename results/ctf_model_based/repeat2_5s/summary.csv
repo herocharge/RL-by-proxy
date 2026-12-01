@@ -1,0 +1,2 @@
+hosts,reward_mode,method,thinking_time_pool_seconds,seeds,solved,fraction,ci95_lower,ci95_upper,median_evaluator_calls,median_best_depth,median_model_queries,median_thinking_seconds,median_total_wall_seconds
+12,periodic,model_cem,5.0,9,7,0.7777777777777778,0.45258896910698887,0.9367748928821533,649,11,15827,1.6853794478811324,1.9425729170907289
