@@ -12,6 +12,8 @@
 - `depth_cem_control.py`, `plot_model_based.py`: direct-depth control and model-based study figures.
 - `evidence/`: a separate stateful benchmark with visible evidence, ordered
   prerequisites, alternate routes, and one shared two-condition-rule policy.
+- `causal/`: a separate multi-branch benchmark with cross-host prerequisites,
+  irreversible preparation, ambiguous feedback, and a shared decision-list DSL.
 
 From the repository root, use `python -m ctf.experiment validate` or
 `python -m ctf.baseline_study reproduce`. The four `ctf_*.py` files at the root
@@ -49,3 +51,7 @@ evaluator-call cap is set separately by `--calls`. See
 The evidence-driven benchmark is independent of those completed studies. Run
 `python -m ctf.evidence.validation` for a feasibility check, then see
 `ctf/evidence/README.md` for the interface and mechanics.
+
+The newer causal benchmark lives in `ctf/causal/`. See
+`ctf/causal/README.md` for its exact observation and action interface,
+feasibility validation, and nonlearned search calibration.

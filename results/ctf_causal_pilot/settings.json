@@ -1,0 +1,35 @@
+{
+  "levels": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "instance_seeds": [
+    0
+  ],
+  "optimizer_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "reward_modes": [
+    "milestones"
+  ],
+  "methods": [
+    "random",
+    "sideways_hill"
+  ],
+  "evaluator_call_cap": 500,
+  "restart_after": 30,
+  "constructor": "structured 31-slot shared policy",
+  "success": "evaluator success flag",
+  "confidence_interval": "95% Wilson"
+}

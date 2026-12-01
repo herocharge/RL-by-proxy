@@ -76,6 +76,10 @@ constructor needs `torch`. Dependencies are in `requirements.txt`.
   ordered prerequisites, alternative routes, and a compact shared DSL. See
   `ctf/evidence/README.md` and the exploratory search calibration in
   `results/ctf_evidence_pilot/report.md`. No surrogate comparison has been run.
+  `ctf.causal` adds dependent branches at each level, persistent preparation,
+  ambiguous failure feedback, and a shared stateless policy. See
+  `ctf/causal/README.md` and `results/ctf_causal_pilot/` for its mechanics and
+  initial nonlearned search calibration.
 - `experiment.py`, `environment.py`, `dsl.py`, `reinforce.py`, `baselines.py`,
   `plot.py`, `validate_full_space.py`, `difficulty_analysis.py`, `results/` —
   the original fixed-maze baseline experiment.
