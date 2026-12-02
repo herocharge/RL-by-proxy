@@ -1,0 +1,4 @@
+variant,mean_final_best_reward,std_final_best_reward,goal_runs,runs,mean_first_goal_among_successes,mean_final_heldout_mae,mean_final_uniform_mae,mean_final_goal_challenge_mae,mean_runtime_seconds,mean_hypothetical_predictions
+original,0.4,0.0,0,5,,,,,2.7128471420146525,0.0
+scalar,0.7416,0.5147842266425808,2,5,113.0,0.18545019528082127,0.11660756080818828,1.4442869399232523,9.74156255805865,312000.0
+execution,0.6315999999999999,0.5178733435889513,1,5,43.0,0.16529852262613948,0.09593723589612635,1.4336191942606653,10.461228516791016,312000.0

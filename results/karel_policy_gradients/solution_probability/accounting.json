@@ -1,0 +1,41 @@
+{
+  "draws": 65536,
+  "draw_seed": 20261201,
+  "batch_size": 128,
+  "successes": 179,
+  "distinct_programs": 44117,
+  "distinct_solutions": 178,
+  "cache_hits": 21419,
+  "real_executions": 44651,
+  "calls_by_start": {
+    "1": 44117,
+    "0": 178,
+    "2": 178,
+    "3": 178
+  },
+  "reconstructed_programs": 3459,
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 613,
+  "weight_columns": [
+    "seed_0_update_10",
+    "seed_0_at_discovery",
+    "seed_1_update_10",
+    "seed_1_at_discovery",
+    "seed_2_update_10",
+    "seed_2_at_discovery",
+    "seed_3_update_10",
+    "seed_3_at_discovery",
+    "seed_4_update_10",
+    "seed_4_at_discovery",
+    "seed_5_update_10",
+    "seed_5_at_discovery",
+    "seed_6_update_10",
+    "seed_6_at_discovery",
+    "seed_7_update_10",
+    "seed_7_at_discovery",
+    "seed_8_update_10",
+    "seed_8_at_discovery",
+    "seed_9_update_10",
+    "seed_9_at_discovery"
+  ]
+}
