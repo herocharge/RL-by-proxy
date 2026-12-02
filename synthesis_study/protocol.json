@@ -1,0 +1,24 @@
+{
+  "cap": 100,
+  "sokoban": {
+    "boards": ["simple", "boxoban0", "boxoban1"],
+    "seeds": [0,1,2,3,4],
+    "population": 16,
+    "tournament": 3,
+    "crossover_probability": 0.8,
+    "mutation_probability": 0.5,
+    "max_segment": 24
+  },
+  "karel": {
+    "revision": "983905892c012a153330d805b8bff53a0f81a1c6",
+    "paper_configs": ["01", "02", "03"],
+    "starts": [0,1,2,3],
+    "seeds": [0,1,2,3,4,5,6,7,8,9],
+    "neighbors": 10,
+    "methods": ["published_hc", "model_complete", "model_partial"],
+    "thinking_seconds": 4.0,
+    "completions": 2,
+    "imagined_horizon": 100,
+    "min_executed_programs": 3
+  }
+}

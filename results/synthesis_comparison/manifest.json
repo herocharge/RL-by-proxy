@@ -1,0 +1,36 @@
+{
+  "sokoban_source_commit": "3e40023d022b34aa773912b61510824b63dd6c7f",
+  "karel_source_commit": "983905892c012a153330d805b8bff53a0f81a1c6",
+  "search_executions": {
+    "sokoban_lgp": 1370,
+    "karel_baseline": 2948,
+    "karel_models": 5896
+  },
+  "verification_executions": 12,
+  "board_hashes": {
+    "simple": "8e4b088dcb47f1b46a1d0f4fa8c08cfa49c17533971ad9f538a25ce89019b7f4",
+    "boxoban0": "4fe2068dbec47f8b9375ad320fad5b738fd1fa9e033e83ea5e8ddfcc1fe2c958",
+    "boxoban1": "89309f9d45255db54b4fa03238eead4a88a34fb51c4d8e739b7f0b57fd7dd4cd"
+  },
+  "sha256": {
+    "results/synthesis_comparison/sokoban_lgp.csv": "e50c6ec244fc1ff0aa718b38f0df815245861c0f8e06d65b2d915b2c5f29f85c",
+    "results/synthesis_comparison/sokoban_lgp.jsonl.gz": "f7484a50e951903db654e947339d3f61a38575cb9d8dcd2948f7ef900b479989",
+    "results/synthesis_comparison/karel_baseline.csv": "c1b834b24320709d9e806d677dbb017526099cf2c6a621af9ba894706f45ea4f",
+    "results/synthesis_comparison/karel_baseline.jsonl.gz": "bb0cf6c8c6524b5ffdd991016e9cce14f7419fc869b9f3a0768ad44b002efeb7",
+    "results/synthesis_comparison/karel_models.csv": "39be2a03e4c28679d72cf8ed8a2ff2ef2f0ecece37c69f8e0fa1ada4ac090606",
+    "results/synthesis_comparison/karel_models.jsonl.gz": "39930b4be5a38ef23247606f5be14ea95f504f7b4847090fceb4e27bfbb42f58",
+    "synthesis_study/__init__.py": "081f3b6c35328a41bfe1a5e9e58ee1b632eddcc9ed9df79b00e0e77c889ea84f",
+    "synthesis_study/common.py": "ab57c70eb5b90df03823637e926369e290a76b0fb4552d6e975f5ff8c2d8b021",
+    "synthesis_study/karel.py": "e6bab9a072e7fb64c2cd682a7fa7b04042b57718d1090560994d96b42bd20877",
+    "synthesis_study/karel_model.py": "0b1eff49a6a311868ebff0751dea9f60167feb913d7bd78fc877d71cc4c8ac98",
+    "synthesis_study/lgp.py": "e4a5b21df17220a7ee6fb69d6ed55e0598bd5ebf1550811148bcdb3be2311e4e",
+    "synthesis_study/report.py": "68770cf51529d879a826fad855bfe8a38f2da6fc33a3b360f8168acdc04caf2a",
+    "synthesis_study/upstream.py": "02f5b2d51bf85b2540b3f4019ce9c76bfeca5280e9d25911f7c87105a5879405",
+    "synthesis_study/validate.py": "7e4138232d1035d9943744cd373d56ad36ba4c91b9ebccca03ae6e1c6ddbb498",
+    "results/sokoban_proxy/baselines.csv": "b5003a109cbd7fe2f26ac727a93735b177ba2bf8eda5a8fdebef7cd25826b38a",
+    "results/sokoban_proxy/models.csv": "ff9dd5d7d61c751756b142ec492858eedac2a6a1520063429e5100e699898642",
+    "results/sokoban_proxy/controls.csv": "aa4f9ef6a54bd65d2a4fd112f3829b78e4ede73e37cdcca2a83bc8ee7a0acfbe",
+    "results/synthesis_comparison/validation.json": "a6a4122687769ce5609a1c72c95b1f89d767899b0d1e9712b183c69d6f4cbf43",
+    "synthesis_study/protocol.json": "5de07b7a172ffee13823345220bfc82108549205c22557bf102ec6fedc36fe2d"
+  }
+}

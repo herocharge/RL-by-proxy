@@ -1,0 +1,98 @@
+[
+  {
+    "task": "StairClimberSparse",
+    "seed": 9,
+    "execution": 60,
+    "start": 0,
+    "expected": 1.0,
+    "replay": 1.0
+  },
+  {
+    "task": "StairClimberSparse",
+    "seed": 9,
+    "execution": 60,
+    "start": 1,
+    "expected": 0.0,
+    "replay": 0.0
+  },
+  {
+    "task": "StairClimberSparse",
+    "seed": 9,
+    "execution": 60,
+    "start": 2,
+    "expected": 1.0,
+    "replay": 1.0
+  },
+  {
+    "task": "StairClimberSparse",
+    "seed": 9,
+    "execution": 60,
+    "start": 3,
+    "expected": 1.0,
+    "replay": 1.0
+  },
+  {
+    "task": "MazeSparse",
+    "seed": 3,
+    "execution": 48,
+    "start": 0,
+    "expected": 1.0,
+    "replay": 1.0
+  },
+  {
+    "task": "MazeSparse",
+    "seed": 3,
+    "execution": 48,
+    "start": 1,
+    "expected": 1.0,
+    "replay": 1.0
+  },
+  {
+    "task": "MazeSparse",
+    "seed": 3,
+    "execution": 48,
+    "start": 2,
+    "expected": 1.0,
+    "replay": 1.0
+  },
+  {
+    "task": "MazeSparse",
+    "seed": 3,
+    "execution": 48,
+    "start": 3,
+    "expected": 1.0,
+    "replay": 1.0
+  },
+  {
+    "task": "TopOff",
+    "seed": 3,
+    "execution": 28,
+    "start": 0,
+    "expected": 0.0,
+    "replay": 0.0
+  },
+  {
+    "task": "TopOff",
+    "seed": 3,
+    "execution": 28,
+    "start": 1,
+    "expected": 0.0,
+    "replay": 0.0
+  },
+  {
+    "task": "TopOff",
+    "seed": 3,
+    "execution": 28,
+    "start": 2,
+    "expected": 0.0,
+    "replay": 0.0
+  },
+  {
+    "task": "TopOff",
+    "seed": 3,
+    "execution": 28,
+    "start": 3,
+    "expected": 0.0,
+    "replay": 0.0
+  }
+]

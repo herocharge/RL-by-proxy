@@ -1,5 +1,7 @@
 # RL by Proxy
 
+[Experiment record](EXPERIMENTS.md) · [Sokoban and Karel synthesis comparison](results/synthesis_comparison/report.md)
+
 Amortized construction of exploit-chaining playbooks: a learner is trained in
 simulation and, given cheap reconnaissance of a new target, constructs a
 deployable playbook that chains exploits to reach an objective, reusing what it
