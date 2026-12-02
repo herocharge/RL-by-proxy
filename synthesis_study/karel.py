@@ -13,12 +13,15 @@ class EndRun(Exception):
 class Tap:
     """The native task owns reset, crash logic, reward and termination."""
 
-    def __init__(self, task, start, log):
+    def __init__(self, task, start, log, before=None):
         self.task = task
         self.start = start
         self.log = log
+        self.before = before
 
     def evaluate_program(self, program):
+        if self.before:
+            self.before()
         initial = None
         before = None
         action = None
@@ -54,7 +57,7 @@ class Tap:
         return value
 
 
-def one(cls, params, cfg, method, seed, tmp):
+def one(cls, params, cfg, method, seed, tmp, timer=None, record=None):
     import torch
     from prog_policies.karel import KarelDSL, KarelEnvironment
 
@@ -70,7 +73,7 @@ def one(cls, params, cfg, method, seed, tmp):
         number_executions=len(starts),
         exp_name="study",
         search_method_args={"k": cfg["neighbors"]},
-        max_evaluations=PROTOCOL["cap"],
+        max_evaluations=float("inf") if timer else PROTOCOL["cap"],
         search_seed=seed,
         base_output_folder=tmp,
         base_checkpoint_folder=tmp,
@@ -92,7 +95,7 @@ def one(cls, params, cfg, method, seed, tmp):
         nonlocal real, steps, best, first, peak_solved
         real += 1
         steps += len(trace)
-        assert real <= PROTOCOL["cap"]
+        assert timer or real <= PROTOCOL["cap"]
         episodes.append(dict(start=start, initial=initial, trace=trace, reward=value))
         if len(episodes) < len(starts):
             return
@@ -101,7 +104,7 @@ def one(cls, params, cfg, method, seed, tmp):
         best = max(mean, best)
         solved = sum(v >= 1.0 - 1e-9 for v in vals)
         peak_solved = max(peak_solved, solved)
-        events.append(
+        (record if record is not None else events.append)(
             dict(
                 task=name,
                 method=method,
@@ -120,29 +123,42 @@ def one(cls, params, cfg, method, seed, tmp):
         episodes.clear()
         if solved == len(starts):
             first = real
-        if first is not None or real == PROTOCOL["cap"]:
+        if first is not None or (timer is None and real == PROTOCOL["cap"]):
             raise EndRun()
+        if timer:
+            timer.wait_for_candidate()
 
     runner.task_envs = [
-        Tap(task, start, log) for start, task in zip(starts, runner.task_envs)
+        Tap(
+            task,
+            start,
+            log,
+            timer.begin_candidate if timer and start == starts[0] else None,
+        )
+        for start, task in zip(starts, runner.task_envs)
     ]
     if starts != list(range(len(starts))) or PROTOCOL["cap"] % len(starts):
         raise ValueError("invalid panel or cap")
     start_time = time.perf_counter()
     try:
+        if timer:
+            timer.start(start_time)
         runner.init_search_state()
         while True:
             runner.search_iteration()
             runner.current_iteration += 1
     except EndRun:
         pass
+    finally:
+        if timer:
+            timer.close()
     return dict(
         task=name,
         method=method,
         seed=seed,
         real=real,
         first=first,
-        programs=len(events),
+        programs=ranker.real_programs,
         best_return=best,
         peak_starts_solved=peak_solved,
         steps=steps,

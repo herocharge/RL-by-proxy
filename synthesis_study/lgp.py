@@ -10,6 +10,46 @@ from sokoban_proxy.study import Run
 from .common import PROTOCOL, save_records
 
 
+def search(run, seed, record):
+    cfg = PROTOCOL["sokoban"]
+    rng = random.Random(seed)
+    population = []
+    while run.available:
+        if len(population) < cfg["population"]:
+            p = random_program(rng)
+            op = "initialize"
+        else:
+
+            def parent():
+                return max(
+                    rng.sample(population, cfg["tournament"]),
+                    key=lambda x: x[0],
+                )[1]
+
+            p = parent()
+            op = "copy"
+            if rng.random() < cfg["crossover_probability"]:
+                other = parent()
+                length = rng.randint(1, cfg["max_segment"])
+                a, b = (rng.randrange(LIMIT - length + 1) for _ in range(2))
+                p = p[:a] + other[b : b + length] + p[a + length :]
+                op = "cross"
+            if rng.random() < cfg["mutation_probability"]:
+                p = mutate(p, rng)
+                op += "+mutate"
+        result = run.execute(p)
+        if len(population) < cfg["population"]:
+            population.append((result.reward, p))
+        else:
+            # Replace the loser of a fresh tournament, including on ties.
+            i = min(
+                rng.sample(range(len(population)), cfg["tournament"]),
+                key=lambda i: population[i][0],
+            )
+            population[i] = (result.reward, p)
+        record(p, op, result)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", required=True)
@@ -20,43 +60,9 @@ def main():
     for name in cfg["boards"]:
         board = Board(name, args.source)
         for seed in cfg["seeds"]:
-            rng = random.Random(seed)
             run = Run(board, PROTOCOL["cap"])
-            population = []
-            start = time.perf_counter()
-            while run.available:
-                if len(population) < cfg["population"]:
-                    p = random_program(rng)
-                    op = "initialize"
-                else:
 
-                    def parent():
-                        return max(
-                            rng.sample(population, cfg["tournament"]),
-                            key=lambda x: x[0],
-                        )[1]
-
-                    p = parent()
-                    op = "copy"
-                    if rng.random() < cfg["crossover_probability"]:
-                        other = parent()
-                        length = rng.randint(1, cfg["max_segment"])
-                        a, b = (rng.randrange(LIMIT - length + 1) for _ in range(2))
-                        p = p[:a] + other[b : b + length] + p[a + length :]
-                        op = "cross"
-                    if rng.random() < cfg["mutation_probability"]:
-                        p = mutate(p, rng)
-                        op += "+mutate"
-                result = run.execute(p)
-                if len(population) < cfg["population"]:
-                    population.append((result.reward, p))
-                else:
-                    # Replace the loser of a fresh tournament, including on ties.
-                    i = min(
-                        rng.sample(range(len(population)), cfg["tournament"]),
-                        key=lambda i: population[i][0],
-                    )
-                    population[i] = (result.reward, p)
+            def record(p, op, result):
                 events.append(
                     dict(
                         board=name,
@@ -71,6 +77,9 @@ def main():
                         final=result.final,
                     )
                 )
+
+            start = time.perf_counter()
+            search(run, seed, record)
             rows.append(
                 dict(
                     board=name,

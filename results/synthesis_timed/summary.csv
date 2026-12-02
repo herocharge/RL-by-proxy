@@ -1,0 +1,16 @@
+task,method,seeds,solved,first_min,first_max,median_first_all_solved,timed_out,timeout_min,timeout_max,actual_executions,median_wall_seconds
+simple,linear_gp,5,5,14,3132,359,0,,,4048,0.095181
+simple,model_beam,5,5,17,17,17,0,,,85,0.209413
+boxoban0,linear_gp,5,0,,,,5,36143,43230,204779,10.000163
+boxoban0,model_beam,5,0,,,,5,12812,13866,67232,10.006482
+boxoban1,linear_gp,5,0,,,,5,42367,43105,213951,10.00011
+boxoban1,model_beam,5,0,,,,5,13703,13848,68919,10.005537
+StairClimberSparse,published_hc,10,10,408,2684,1474.0,0,,,15328,1.7453115000000001
+StairClimberSparse,model_complete,10,10,412,2656,1464.0,0,,,15452,1.7019484999999999
+StairClimberSparse,model_partial,10,10,344,3272,942.0,0,,,12928,1.4941075
+MazeSparse,published_hc,10,10,48,1016,590.0,0,,,5756,0.5531075
+MazeSparse,model_complete,10,10,48,1016,590.0,0,,,5756,0.553733
+MazeSparse,model_partial,10,10,48,1016,590.0,0,,,5756,0.572155
+TopOff,published_hc,10,0,,,,10,2832,10136,70056,10.003188000000002
+TopOff,model_complete,10,0,,,,10,4348,8848,71476,10.0026615
+TopOff,model_partial,10,0,,,,10,3016,8432,65948,10.0030195
