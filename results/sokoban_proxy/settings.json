@@ -1,0 +1,26 @@
+{
+  "boards": [
+    "simple",
+    "boxoban0",
+    "boxoban1"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "calls": 100,
+  "think_seconds": 4.0,
+  "horizon": 120,
+  "baseline_methods": [
+    "random",
+    "distinct",
+    "hill",
+    "sideways",
+    "cache_hill",
+    "cem",
+    "reinforce"
+  ]
+}

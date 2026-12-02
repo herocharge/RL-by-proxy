@@ -52,6 +52,7 @@ The environment, signal check, and search/NN baselines are CPU/torch-free; the
 constructor needs `torch`. Dependencies are in `requirements.txt`.
 
 ## Repository
+- [Sokoban proxy study](sokoban_proxy/README.md) — real-execution budgets, trace-trained world models, and program construction on Jumanji and Boxoban. [Results](results/sokoban_proxy/report.md).
 - `net_g.py`, `net_env.py`, `net_dsl.py` — the environment and representation.
 - `net_signal_check.py`, `net_constructor.py`, `net_deploy_diagnostic.py`,
   `net_amortized_vs_cold.py` — the experiments.

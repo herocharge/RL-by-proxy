@@ -1,0 +1,4 @@
+jumanji==1.1.1
+dm-tree==0.1.10
+jax==0.10.2
+numpy>=2.0

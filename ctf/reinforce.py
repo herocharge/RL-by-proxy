@@ -11,10 +11,12 @@ from .dsl import Program, SIZES, NUM_PRED, NUM_ACT
 
 
 class Constructor(nn.Module):
-    def __init__(self, num_pred=NUM_PRED, num_act=NUM_ACT, sizes=SIZES, hidden=64):
+    def __init__(self, num_pred=NUM_PRED, num_act=NUM_ACT, sizes=SIZES, hidden=64,
+                 program_factory=Program):
         super().__init__()
         assert num_pred != num_act, "head is selected by slot size; counts must differ"
         self.num_pred, self.num_act, self.sizes = num_pred, num_act, sizes
+        self.program_factory = program_factory
         self.embedding = nn.Embedding(1 + num_pred + num_act, 32)  # 0=start token
         self.gru = nn.GRUCell(32, hidden)
         self.predicate_head = nn.Linear(hidden, num_pred)
@@ -35,7 +37,7 @@ class Constructor(nn.Module):
             entropies.append(distribution.entropy())
             token = (1 + choices[-1]) if size == self.num_pred else (1 + self.num_pred + choices[-1])
             previous = torch.tensor([token], device=device)
-        return Program(tuple(choices)), logps, torch.stack(entropies).sum()
+        return self.program_factory(tuple(choices)), logps, torch.stack(entropies).sum()
 
     def sample(self):
         program, logps, entropy = self.sample_tokens()
@@ -44,8 +46,8 @@ class Constructor(nn.Module):
 
 class Reinforce:
     def __init__(self, learning_rate=0.001, baseline_decay=0.95, entropy_weight=0.001,
-                 sizes=SIZES):
-        self.network = Constructor(sizes=sizes)
+                 sizes=SIZES, network=None):
+        self.network = Constructor(sizes=sizes) if network is None else network
         self.optimizer = torch.optim.Adam(self.network.parameters(), lr=learning_rate)
         self.baseline = None
         self.baseline_decay = baseline_decay
