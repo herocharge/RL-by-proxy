@@ -1,0 +1,7 @@
+method,seeds,solved,median_first,actual_executions,median_wall_seconds,median_updates
+grammar_prior,10,10,1898.0,17436,0.21107150000000002,0.0
+reinforce,10,8,1232.0,328396,0.1769885,18.5
+a2c,10,10,1030.0,13836,0.143875,15.5
+ppo,10,9,1420.0,138108,0.33017450000000004,86.0
+published_hc,10,10,1474.0,15328,1.7453115000000001,
+model_partial,10,10,942.0,12928,1.4941075,
