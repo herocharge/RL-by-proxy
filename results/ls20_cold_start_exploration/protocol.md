@@ -7,3 +7,22 @@ Both arms use the existing 32-unit grammar GRU and its optimizer. Sample 28 comp
 The training return is the actual sum of official rewards plus a count-based exploration bonus. For each distinct transition in a trace, use the preceding public observation/action pair, current observation, action and next observation as its key. Sum one divided by the square root of one plus the number of earlier executions in which each key appeared. Turn that sum S into a bonus of 0.5 S / (4 + S). Freeze the counts throughout each batch and update them after scoring. Identical transitions within an execution earn the bonus only once. Debug displays, board frames, progress on either individual level and episode termination reasons are unavailable to the constructor. Training starts from scratch with no historical data, stored routes or program imitation. Frozen exploration samples contribute to counts only.
 
 Save all programs, traces, exploration scores, official outcomes and stop reasons. Check every trace against the recorded official return. A claimed success requires an additional, separately counted replay of exactly the same DSL text from reset, reproducing the original reward and observation/action trace.
+
+## Commands
+
+Run from the repository root using the pinned game and grammar installations. The two searches run sequentially and each uses a fresh output folder. If the first produces a verified solution, the second search is unnecessary.
+
+```sh
+export MPLCONFIGDIR=/private/tmp/rl-proxy-ls20-mpl
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+py=/private/tmp/rl-proxy-ls20-venv/bin/python
+game=/private/tmp/rl-proxy-ls20-download/ls20.py
+grammar=/private/tmp/rl-proxy-karel-published
+out=results/ls20_cold_start_exploration
+"$py" -m synthesis_study.ls20.cold_start_search --source "$game" --upstream "$grammar" --out "$out" --arm grammar
+"$py" -m synthesis_study.ls20.cold_start_search --source "$game" --upstream "$grammar" --out "$out" --arm cyclic
+"$py" -m synthesis_study.ls20.cold_start_audit "$out/grammar_0" --upstream "$grammar"
+"$py" -m synthesis_study.ls20.cold_start_audit "$out/cyclic_0" --upstream "$grammar"
+```
+
+The audits use zero game executions. They regenerate the complete proposal batches from seed 0, recompute the exploration bonus after renaming every action and sensor bit, reconstruct the policy updates, and compare the generated program text to every deployment in the corresponding archive.
