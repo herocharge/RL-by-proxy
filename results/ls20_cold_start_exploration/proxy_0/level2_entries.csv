@@ -1,0 +1,11 @@
+execution,seconds,level1_clear_action,level2_actions,stop_reason,level2_clear
+1249,81.052,26,66,game_over,0
+2276,126.459,80,66,game_over,0
+2344,129.764,27,66,game_over,0
+2390,131.808,40,66,game_over,0
+3063,181.625,97,66,game_over,0
+3129,184.532,31,66,game_over,0
+5398,322.816,25,66,game_over,0
+7727,462.924,116,66,game_over,0
+7838,467.998,36,66,game_over,0
+7920,484.172,115,66,game_over,0

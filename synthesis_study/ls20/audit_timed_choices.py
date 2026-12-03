@@ -46,9 +46,11 @@ def audit(summary):
     )
     optimizer = torch.optim.Adam(actor.parameters(), lr=CONFIG["learning_rate"])
     pool = settings.families * settings.completions
+    assert meta["imagined"] % pool == 0
+    assert meta["imagined"] // pool - meta["executions"] in (0, 1)
     verified = updates = scored = proposed = imagined_actions = 0
     events = read(summary.with_suffix(".jsonl.gz"))
-    while verified < meta["executions"]:
+    while proposed < meta["proposed"]:
         # The wall-limited search generated full batches even in its final minute.
         batch = learner.sample(
             actor,
@@ -60,7 +62,9 @@ def audit(summary):
         )
         proposed += len(batch.programs)
         batch_scores = []
-        for pos in range(min(DEPLOYMENTS_PER_BATCH, meta["executions"] - verified)):
+        for pos in range(
+            min(DEPLOYMENTS_PER_BATCH, (meta["imagined"] - scored) // pool)
+        ):
             programs = batch.programs[pos * pool : (pos + 1) * pool]
             scores, lengths, rewards = map(
                 list,
@@ -69,6 +73,13 @@ def audit(summary):
             choice = choose(
                 scores if verified >= WARMUP else [0] * pool, ties, settings.completions
             )
+            batch_scores.extend(scores)
+            scored += len(programs)
+            imagined_actions += sum(lengths)
+            if verified == meta["executions"]:
+                # The deadline can expire between scoring a pool and entering the game.
+                assert scored == meta["imagined"] and proposed == meta["proposed"]
+                break
             # Read the archive only after the proposals, forecasts, and choice exist.
             event = next(events)
             verified += 1
@@ -85,11 +96,9 @@ def audit(summary):
                 event["imagined_lengths"],
                 event["imagined_rewards"],
             ), verified
-            batch_scores.extend(scores)
-            scored += len(programs)
-            imagined_actions += sum(lengths)
             model.learn(event["trace"])
-        if verified > WARMUP and verified < meta["executions"]:
+        if verified > WARMUP and proposed < meta["proposed"]:
+            assert len(batch_scores) == DEPLOYMENTS_PER_BATCH * pool
             adv = construction_advantages(
                 batch, batch_scores, settings.families, settings.completions
             )
@@ -98,6 +107,7 @@ def audit(summary):
         if verified % 2048 == 0:
             print(f"Verified choices through execution {verified}", flush=True)
     contexts = sum(len(m.tables) for m in model.members)
+    assert verified == meta["executions"]
     assert next(events, None) is None
     assert (updates, proposed, scored, imagined_actions, contexts) == tuple(
         meta[k]
@@ -112,6 +122,7 @@ def audit(summary):
     return dict(
         verified_choices=verified,
         scored_candidates=scored,
+        scored_candidates_in_undeployed_pools=scored - verified * pool,
         sampled_candidates=proposed,
         constructor_updates=updates,
         imagined_actions=imagined_actions,

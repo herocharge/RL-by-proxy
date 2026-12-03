@@ -1,0 +1,11 @@
+{
+  "verified_choices": 8282,
+  "scored_candidates": 132528,
+  "scored_candidates_in_undeployed_pools": 16,
+  "sampled_candidates": 132608,
+  "constructor_updates": 1033,
+  "imagined_actions": 3287172,
+  "final_context_entries": 346051,
+  "new_environment_executions": 0,
+  "matched_selected_forecasts_after_relabeling": 8282
+}
