@@ -1,0 +1,10 @@
+{
+  "distinct_pools": 47,
+  "diagnostic_real_executions": 752,
+  "diagnostic_real_actions": 64134,
+  "diagnostic_level2_clears": 0,
+  "original_choices_reexecuted": 47,
+  "forecast_rollouts": 2256,
+  "original_search_budget_per_seed": 4096,
+  "original_search_executions_in_five_archives": 20480
+}

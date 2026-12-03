@@ -1,0 +1,146 @@
+[
+  {
+    "execution": 7043,
+    "known_entry_slot": 4,
+    "chosen_slot": 9,
+    "witness_execution": "ls20_level_two_scale/8192/runs/disagreement2_6.jsonl.gz#5088",
+    "entry_score": 0.0214683506425,
+    "chosen_score": 0.05313091009933946,
+    "entry_family_sum": 0.0214683506425,
+    "chosen_family_sum": 0.05313091009933946,
+    "scores": [
+      0.024815320717099146,
+      0.0,
+      0.0,
+      0.0,
+      0.0214683506425,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.05313091009933946,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "entry_program": "DEF run m( action3 REPEAT R=17 r( action3 REPEAT R=3 r( action3 REPEAT R=5 r( action1 action4 action1 r) action4 r) REPEAT R=17 r( action2 IF c( changedColor6 c) i( action1 i) REPEAT R=3 r( action3 action2 action4 r) r) action4 r) action1 m)",
+    "chosen_program": "DEF run m( action1 REPEAT R=19 r( REPEAT R=9 r( REPEAT R=1 r( action2 action3 action3 action3 action2 r) action4 r) action2 r) WHILE c( changedColor5 c) w( WHILE c( changedColor5 c) w( IF c( changedColor6 c) i( action1 i) action2 w) w) m)",
+    "chosen_actions": 129,
+    "known_entry_slots": [
+      4
+    ]
+  },
+  {
+    "execution": 8352,
+    "known_entry_slot": 14,
+    "chosen_slot": 4,
+    "witness_execution": "ls20_level_two_scale/8192/runs/learned_length_3.jsonl.gz#2948",
+    "entry_score": 0.0,
+    "chosen_score": 0.03687120634474641,
+    "entry_family_sum": 0.0,
+    "chosen_family_sum": 0.03687120634474641,
+    "scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.03687120634474641,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "entry_program": "DEF run m( REPEAT R=1 r( REPEAT R=2 r( REPEAT R=1 r( action3 r) r) REPEAT R=2 r( action3 r) REPEAT R=12 r( REPEAT R=13 r( action1 action4 action1 r) REPEAT R=17 r( action1 action4 r) action4 action4 r) r) action3 action1 action4 action2 m)",
+    "chosen_program": "DEF run m( REPEAT R=1 r( action3 REPEAT R=16 r( REPEAT R=2 r( action4 action1 action1 action1 action4 action4 r) action1 r) IFELSE c( changedColor6 c) i( REPEAT R=15 r( action3 action4 action1 action4 action3 r) i) ELSE e( action1 e) action4 r) action4 m)",
+    "chosen_actions": 129,
+    "known_entry_slots": [
+      14
+    ]
+  },
+  {
+    "execution": 9823,
+    "known_entry_slot": 5,
+    "chosen_slot": 13,
+    "witness_execution": "ls20_level_two_scale/8192/runs/learned_length_3.jsonl.gz#2948",
+    "entry_score": 0.0,
+    "chosen_score": 0.0,
+    "entry_family_sum": 0.0,
+    "chosen_family_sum": 0.0,
+    "scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "entry_program": "DEF run m( REPEAT R=2 r( action3 action3 r) REPEAT R=17 r( action1 IFELSE c( changedColor4 c) i( IF c( changedColor11 c) i( action2 i) i) ELSE e( action4 e) action1 r) action4 m)",
+    "chosen_program": "DEF run m( action3 REPEAT R=3 r( action1 action1 r) m)",
+    "chosen_actions": 7,
+    "known_entry_slots": [
+      5
+    ]
+  },
+  {
+    "execution": 12156,
+    "known_entry_slot": 5,
+    "chosen_slot": 1,
+    "witness_execution": "ls20_level_two_scale/8192/runs/frozen_length_6.jsonl.gz#5009",
+    "entry_score": 0.0,
+    "chosen_score": 0.0,
+    "entry_family_sum": 0.0,
+    "chosen_family_sum": 0.0,
+    "scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "entry_program": "DEF run m( REPEAT R=12 r( REPEAT R=13 r( WHILE c( changedColor13 c) w( action4 w) IFELSE c( changedColor9 c) i( action1 action4 i) ELSE e( action3 action1 e) r) r) REPEAT R=12 r( action2 r) m)",
+    "chosen_program": "DEF run m( action3 REPEAT R=4 r( REPEAT R=15 r( IFELSE c( changedColor4 c) i( action1 i) ELSE e( action1 action3 action3 e) REPEAT R=3 r( action3 r) REPEAT R=18 r( action2 r) r) r) m)",
+    "chosen_actions": 129,
+    "known_entry_slots": [
+      5
+    ],
+    "forecast_check": {
+      "real_entry_action": 23,
+      "imagined_actions": 25,
+      "imagined_reward": 0.0,
+      "imagined_disagreement": 0.0,
+      "first_different_observation": 10,
+      "first_different_action": 11
+    }
+  }
+]

@@ -1,0 +1,9 @@
+group,policy,pools,real_return,level1_clears,level2_clears,new_transitions,new_transitions_first25,real_actions
+random_sample,random,30,0.0625,0.0625,0,190.25,36.0,2149.4375
+random_sample,25,30,0.0,0,0,226,56,2840
+random_sample,50,30,0.0,0,0,230,65,2791
+random_sample,100,30,0.0,0,0,240,70,2847
+original_choice_rewarded,random,17,1.125,1.125,0,213.125,27.25,1858.9375
+original_choice_rewarded,25,17,17.0,17,0,867,68,2457
+original_choice_rewarded,50,17,11.0,11,0,724,66,2388
+original_choice_rewarded,100,17,11.0,11,0,724,66,2388

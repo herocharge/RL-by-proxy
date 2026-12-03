@@ -1,0 +1,17 @@
+{
+  "method": "actual_duration",
+  "seed": 5,
+  "real": 1409,
+  "first": 1409,
+  "programs": 1409,
+  "sampled": 1424,
+  "repeat_programs": 307,
+  "best_return": 1.0,
+  "complete_batches": 88,
+  "updates": 88,
+  "wall_seconds": 19.649331,
+  "cap": 2048,
+  "training_horizon": 25,
+  "real_action_limit": 100,
+  "actions": 20845
+}

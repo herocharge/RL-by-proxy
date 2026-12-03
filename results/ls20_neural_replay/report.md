@@ -4,6 +4,8 @@
 
 A follow-up reconstructed the forecasts for all 34 programs that reached level 2. Only one entered by action 25, and its model missed the level advance. [Trace analysis, action timelines and sampled programs](trace_diagnosis/report.md)
 
+A subsequent experiment kept full-history replay and tested 50- and 100-action imagination against the 25-action control on the same seeds and execution budget. [Horizon comparison and forecast accuracy](../ls20_neural_horizons/report.md)
+
 | World-model replay | Seeds clearing level 2 | Real executions per seed | Total real executions | Median seconds per seed |
 |---|---:|---:|---:|---:|
 | None | 0/5 | 4,096 | 20,480 | 279 |

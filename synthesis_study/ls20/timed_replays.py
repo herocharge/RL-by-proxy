@@ -24,10 +24,10 @@ def jump_steps(event):
     return [i for i, transition in enumerate(event["trace"], 1) if transition[3]]
 
 
-def summarize(archive, meta):
+def summarize(archive, meta, interval=1, level2_checkpoint=None):
     minutes = [
         dict(
-            minute=i + 1,
+            minute=(i + 1) * interval,
             executions=0,
             actions=0,
             level2_entries=0,
@@ -40,16 +40,25 @@ def summarize(archive, meta):
             first=None,
             highlight=None,
         )
-        for i in range(math.ceil(meta["time_budget_seconds"] / 60))
+        for i in range(math.ceil(meta["time_budget_seconds"] / (60 * interval)))
     ]
     examples = {}
     records = {}
     first_entry = winner = longest = None
+    first_past = None
+    if level2_checkpoint is not None:
+        for row in minutes:
+            row.update(
+                max_level2_actions=0,
+                game_over_at_checkpoint=0,
+                past_checkpoint=0,
+                first_past_checkpoint=None,
+            )
     with gzip.open(archive, "rt") as stream:
         for execution, line in enumerate(stream, 1):
             event = json.loads(line)
             assert event["execution"] == execution
-            i = min(len(minutes) - 1, int(event["elapsed_seconds"] // 60))
+            i = min(len(minutes) - 1, int(event["elapsed_seconds"] // (60 * interval)))
             row = minutes[i]
             moves = len(event["trace"])
             jumps = jump_steps(event)
@@ -65,6 +74,17 @@ def summarize(archive, meta):
             if jumps:
                 row["entries_beyond_100"] += jumps[0] > 100
                 row["level2_actions_beyond_100"] += max(0, moves - max(100, jumps[0]))
+                if level2_checkpoint is not None:
+                    row["max_level2_actions"] = max(row["max_level2_actions"], exposure)
+                    row["game_over_at_checkpoint"] += (
+                        exposure == level2_checkpoint
+                        and event["stop_reason"] == "game_over"
+                    )
+                    if exposure > level2_checkpoint:
+                        row["past_checkpoint"] += 1
+                        if first_past is None:
+                            row["first_past_checkpoint"] = execution
+                            first_past = event
             if row["first"] is None:
                 row["first"] = execution
                 examples[i, "first"] = event
@@ -76,7 +96,9 @@ def summarize(archive, meta):
                 examples[i, "highlight"] = event
             if jumps and first_entry is None:
                 first_entry = event
-            if longest is None or moves > len(longest["trace"]):
+            if level2_checkpoint is None and (
+                longest is None or moves > len(longest["trace"])
+            ):
                 longest = event
             if event["success"]:
                 winner = event
@@ -84,7 +106,7 @@ def summarize(archive, meta):
     assert sum(r["actions"] for r in minutes) == meta["actions"]
     assert sum(r["level2_entries"] for r in minutes) == meta["level2_entries"]
     selected = {e["execution"]: e for e in examples.values()}
-    for extra in (first_entry, winner, longest):
+    for extra in (first_entry, winner, longest, first_past):
         if extra is not None:
             selected[extra["execution"]] = extra
     return (
@@ -178,19 +200,39 @@ def main():
     parser.add_argument(
         "--fragment", type=Path, help="Optional output for inline replay"
     )
+    parser.add_argument(
+        "--interval", type=int, default=1, help="Minutes per sample interval"
+    )
+    parser.add_argument(
+        "--level2-checkpoint",
+        type=int,
+        help="Focus the replay on exceeding this number of actions after the first level advance",
+    )
     args = parser.parse_args()
+    if args.interval < 1 or (
+        args.level2_checkpoint is not None and args.level2_checkpoint < 0
+    ):
+        parser.error("Use a positive interval and a nonnegative checkpoint")
     out = args.summary.parent
     meta = json.loads(args.summary.read_text())
     minutes, events, first_entry, longest = summarize(
-        args.summary.with_suffix(".jsonl.gz"), meta
+        args.summary.with_suffix(".jsonl.gz"),
+        meta,
+        args.interval,
+        args.level2_checkpoint,
     )
     with release(args.upstream):
         runs, screens = replay(make_dsl(), load_game(args.source), events)
-    with (out / "minutes.csv").open("w", newline="") as stream:
+    table_name = (
+        "minutes.csv" if args.interval == 1 else f"intervals_{args.interval}min.csv"
+    )
+    with (out / table_name).open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=minutes[0].keys())
         writer.writeheader()
         writer.writerows(minutes)
     data = dict(
+        interval=args.interval,
+        checkpoint=args.level2_checkpoint,
         minutes=minutes,
         runs=runs,
         first_entry=first_entry,

@@ -1,0 +1,7 @@
+minute,executions,actions,level2_entries,level2_actions,level2_clears,over_100_actions,actions_beyond_100,entries_beyond_100,level2_actions_beyond_100,first,highlight,max_level2_actions,game_over_at_checkpoint,past_checkpoint,first_past_checkpoint
+5,3226,460772,4,264,0,2286,212487,2,243,1,1875,66,4,0,
+10,5456,574995,19,1167,0,2862,165278,0,109,3227,3336,66,16,0,
+15,8491,513020,21,1103,0,2449,146544,2,85,8683,8772,66,13,0,
+20,4774,254651,0,0,0,174,218221,0,0,17174,17175,0,0,0,
+25,4980,233369,0,0,0,176,196786,0,0,21948,21949,0,0,0,
+30,3761,247556,0,0,0,76,231408,0,0,26928,26929,0,0,0,

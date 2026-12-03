@@ -1,0 +1,1 @@
+{"method": "learned_length_random_selection", "seed": 4, "cap": 2048, "horizon": 25, "executions": 1137, "first": 1137, "actions": 59863, "updates": 140, "proposed": 18304, "imagined": 18192, "imagined_steps": 259841, "generator_parameters": 7103, "thinking_seconds": 1.210606, "seconds": 31.865482, "context_entries": 9992}

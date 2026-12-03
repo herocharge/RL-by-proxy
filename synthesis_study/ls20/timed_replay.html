@@ -13,6 +13,7 @@
   <div class="viz-row">
     <button type="button" class="btn btn-primary" id="timed-play">Play</button>
     <button type="button" class="btn" id="timed-jump">Jump to level 2</button>
+    <button type="button" class="btn" id="timed-checkpoint" hidden></button>
   </div>
   <details><summary>Program</summary><pre><code id="timed-code"></code></pre></details>
   <span id="timed-notice" class="sr-only" aria-live="polite"></span>
@@ -35,6 +36,12 @@
   const canvas = root.querySelector("canvas"), ctx = canvas.getContext("2d"), image = ctx.createImageData(64, 64);
   const minuteSelect = node("minute"), runSelect = node("run"), slider = node("action");
   const play = node("play"), jump = node("jump"), fmt = n => n.toLocaleString("en-US");
+  const checkpoint = node("checkpoint");
+  const hasCheckpoint = Number.isInteger(data.checkpoint);
+  if (hasCheckpoint) {
+    checkpoint.hidden = false;
+    checkpoint.textContent = "Level 2 · action " + (data.checkpoint + 1);
+  }
   const dirs = ["", "↑ Up", "↓ Down", "← Left", "→ Right"];
   const ends = {success:"Cleared level 2", game_over:"Game over", program_end:"Program finished",
                 interpreter_stop:"Interpreter stopped", deadline:"Time expired", win:"Game won"};
@@ -42,7 +49,7 @@
   const minutes = data.minutes.filter(m => m.executions > 0);
   if (!minutes.length) {
     node("summary").textContent = "The search ended before its first execution.";
-    for (const control of [minuteSelect, runSelect, slider, play, jump]) control.disabled = true;
+    for (const control of [minuteSelect, runSelect, slider, play, jump, checkpoint]) control.disabled = true;
     canvas.hidden = true;
     return;
   }
@@ -50,7 +57,7 @@
   function option(select, value, label) {
     const o = document.createElement("option"); o.value = value; o.textContent = label; select.append(o);
   }
-  for (const m of minutes) option(minuteSelect, m.minute, (m.minute-1) + "–" + m.minute + " min");
+  for (const m of minutes) option(minuteSelect, m.minute, (m.minute-(data.interval || 1)) + "–" + m.minute + " min");
   function pretty(program) {
     const lines = [], opens = ["m(", "r(", "i(", "e(", "w("], closes = ["m)", "r)", "i)", "e)", "w)"];
     let depth = 0, line = [];
@@ -84,6 +91,9 @@
     node("outcome").textContent = atEnd ? ends[run.end] + " · Return " + reward
                                 : run.jumps.includes(step) ? "+1 · Level cleared" : "";
     node("count").textContent = "Action " + fmt(step) + " of " + fmt(run.actions.length);
+    if (hasCheckpoint && run.jumps.length && step >= run.jumps[0]) {
+      node("count").textContent += " · " + fmt(step - run.jumps[0]) + " actions on level 2";
+    }
     canvas.setAttribute("aria-label", "LS20 execution " + run.n + ", " + node("level").textContent + ", action " + step);
     slider.value = step; play.textContent = timer ? "Pause" : atEnd ? "Replay" : "Play";
   }
@@ -97,7 +107,9 @@
     node("when").textContent = "Execution #" + fmt(run.n) + " recorded at " + Math.floor(seconds/60) + "m " + seconds%60 + "s";
     step = Math.min(run.actions.length, Math.max(0, Number.isInteger(at) ? at : 0));
     slider.max = run.actions.length; slider.disabled = !run.actions.length; play.disabled = !run.actions.length;
-    jump.disabled = !run.jumps.length; node("code").textContent = pretty(run.code); draw();
+    jump.disabled = !run.jumps.length;
+    checkpoint.disabled = !hasCheckpoint || !run.jumps.length || run.actions.length - run.jumps[0] <= data.checkpoint;
+    node("code").textContent = pretty(run.code); draw();
   }
   function selectMinute(number, execution, at = 0) {
     minute = minutes.find(m => m.minute === Number(number)) || minutes[0];
@@ -108,6 +120,7 @@
       choices.set(id, choices.has(id) ? choices.get(id) + " / " + label : label);
     }
     add(minute.first, "First"); add(minute.highlight, "Most level-2 actions");
+    if (hasCheckpoint) add(minute.first_past_checkpoint, "First past " + data.checkpoint + " actions on level 2");
     for (const [id, label] of [[data.first_entry, "First level-2 entry"], [data.longest, "Longest execution"], [data.winner, "First solution"]]) {
       if (id != null && id >= minute.first && id < minute.first + minute.executions) add(id, label);
     }
@@ -118,9 +131,13 @@
   }
   function restore(state) {
     const s = state?.modelContent ?? state;
-    const firstEntry = byId.get(data.first_entry);
+    const firstPast = minutes.find(m => m.first_past_checkpoint != null);
+    const initialRun = hasCheckpoint ? data.winner ?? firstPast?.first_past_checkpoint ?? data.first_entry : data.first_entry;
+    const firstEntry = byId.get(initialRun);
     const initial = firstEntry && minutes.find(m => firstEntry.n >= m.first && firstEntry.n < m.first + m.executions);
-    const initialStep = firstEntry ? Math.max(0, firstEntry.jumps[0] - 2) : 0;
+    const initialStep = !firstEntry ? 0 : hasCheckpoint
+      ? (firstEntry.n === data.winner ? firstEntry.jumps[1] - 1 : Math.min(firstEntry.actions.length,firstEntry.jumps[0] + data.checkpoint))
+      : Math.max(0, firstEntry.jumps[0] - 2);
     selectMinute(s?.minute ?? initial?.minute ?? minutes[0].minute,
                  s?.execution ?? firstEntry?.n ?? minutes[0].first,
                  s?.action ?? initialStep);
@@ -131,6 +148,9 @@
   slider.addEventListener("change", save);
   jump.addEventListener("click", () => {
     stop(); step = run.jumps[0]; draw(); node("notice").textContent = "Entered level 2 on action " + step; save();
+  });
+  checkpoint.addEventListener("click", () => {
+    stop(); step = run.jumps[0] + data.checkpoint + 1; draw(); save();
   });
   play.addEventListener("click", () => {
     if (timer) { stop(); draw(); save(); return; }

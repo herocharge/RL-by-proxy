@@ -19,6 +19,7 @@ from .study import DEST as BASELINE
 
 DEST = BASELINE.parent / "ls20_exploration"
 METHODS = ("random", "length", "frozen_disagreement", "learned_disagreement")
+RANDOM_DURATION_METHOD = "learned_length_random_selection"
 WARMUP = 16
 PREFIX = 3
 FAMILIES = 8
@@ -120,14 +121,18 @@ def run(
     rollout_rng = random.Random(seed + 34567)
     pool_size = settings.families * settings.completions
     rollout_count = max(1, settings.member_rollouts)
-    learns = method in (
-        "learned_disagreement",
+    trains_on_duration = method in (
         "learned_length",
-        "shuffled_credit",
+        RANDOM_DURATION_METHOD,
         "length_credit",
+    )
+    learns = trains_on_duration or method in (
+        "learned_disagreement",
+        "shuffled_credit",
         "predicted_reward",
         "learned_length_reward",
     )
+    actions = sum(len(e["trace"]) for e in task.events)
     updates = proposals = imagined = imagined_steps = 0
     thinking = 0.0
     replay_draws = random.Random(seed + 43349)
@@ -169,7 +174,7 @@ def run(
                     r + n / horizon for r, n in zip(predicted_rewards, lengths)
                 ]
             warmup = len(task.events) < WARMUP
-            if warmup or method == "random":
+            if warmup or method in ("random", RANDOM_DURATION_METHOD):
                 scores = [0.0] * len(programs)
             elif method in ("length", "learned_length"):
                 scores = lengths
@@ -177,7 +182,7 @@ def run(
                 scores = model_scores
             choice = choose(scores, ties, settings.completions)
             training_scores = model_scores
-            if method in ("learned_length", "length_credit"):
+            if trains_on_duration:
                 training_scores = [length / horizon for length in lengths]
             elif method == "shuffled_credit":
                 training_scores = credit_rng.sample(model_scores, len(model_scores))
@@ -186,6 +191,7 @@ def run(
                 break
             real_return = task.evaluate_program(programs[choice])
             event = task.events[-1]
+            actions += len(event["trace"])
             if wall_seconds is not None:
                 event["elapsed_seconds"] = time.perf_counter() - start
             event.update(
@@ -244,7 +250,7 @@ def run(
         horizon=horizon,
         executions=len(events),
         first=len(events) if events and events[-1]["success"] else None,
-        actions=sum(len(e["trace"]) for e in events),
+        actions=actions,
         updates=updates,
         proposed=proposals,
         imagined=imagined,
@@ -280,7 +286,12 @@ def main():
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--upstream", required=True, type=Path)
     parser.add_argument("--seeds", nargs="+", type=int, default=list(range(10)))
-    parser.add_argument("--methods", nargs="+", choices=METHODS, default=METHODS)
+    parser.add_argument(
+        "--methods",
+        nargs="+",
+        choices=(*METHODS, RANDOM_DURATION_METHOD),
+        default=METHODS,
+    )
     parser.add_argument("--cap", type=int, default=512)
     parser.add_argument("--horizon", type=int, default=25)
     parser.add_argument("--out", type=Path, default=DEST)

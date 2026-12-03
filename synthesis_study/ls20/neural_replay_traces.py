@@ -37,17 +37,21 @@ def learn_and_count(model, trace, jump, replay_rng, source, seen, counts):
     counts[f"{prefix}_first_rewards_sampled"] += jump - 1 in sampled
 
 
-def imagined_steps(dsl, model, event, horizon):
-    env = Rollout(model, horizon)
+def imagined_steps(dsl, model, event, horizon, *, extend_to=None):
+    env = Rollout(model, max(horizon, extend_to or horizon))
     steps = []
+    recorded_score = recorded_reward = 0.0
     program = dsl.parse_str_to_node(event["program"])
     for node in program.run_generator(env):
         previous = steps[-1][2] if steps else 0
         steps.append((node.name, env.obs, env.value, env.value - previous))
+        if env.steps <= horizon:
+            recorded_score = env.value + env.bonus
+            recorded_reward = env.value
         if env.done:
             break
     k = event["choice"]
-    assert (len(steps), env.value, env.value + env.bonus) == (
+    assert (min(len(steps), horizon), recorded_reward, recorded_score) == (
         event["imagined_lengths"][k],
         event["imagined_rewards"][k],
         event["imagined_scores"][k],

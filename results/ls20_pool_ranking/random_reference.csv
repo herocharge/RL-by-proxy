@@ -1,0 +1,5 @@
+group,metric,random_total_q025,random_total_q975
+random_sample,level1_clears,0,1
+random_sample,new_transitions,99,299
+original_choice_rewarded,level1_clears,0,3
+original_choice_rewarded,new_transitions,105,349

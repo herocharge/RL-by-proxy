@@ -16,7 +16,17 @@ CONFIG = json.loads(Path(__file__).with_name("settings.json").read_text())
 OUTPUT = OUT.parent / "karel_policy_gradients"
 
 
-def run(grammar, tasks, method, seed, cfg, learner, *, success_return=1.0):
+def run(
+    grammar,
+    tasks,
+    method,
+    seed,
+    cfg,
+    learner,
+    *,
+    success_return=1.0,
+    training_score=None,
+):
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
     policy = learner.ActorCritic(len(grammar.templates), cfg)
@@ -43,7 +53,14 @@ def run(grammar, tasks, method, seed, cfg, learner, *, success_return=1.0):
                 break
             returns = [float(t.evaluate_program(program)) for t in tasks]
             reward = sum(returns) / len(tasks)
-            rewards.append(reward)
+            # A training score may use the trace just produced. Official returns
+            # still determine success, best return and execution accounting.
+            score = (
+                reward
+                if training_score is None
+                else sum(training_score(t) for t in tasks) / len(tasks)
+            )
+            rewards.append(score)
             best = max(best, reward)
             text = grammar.dsl.parse_node_to_str(program)
             execution = (len(events) + 1) * len(tasks)
@@ -56,6 +73,8 @@ def run(grammar, tasks, method, seed, cfg, learner, *, success_return=1.0):
                     seconds=round(time.perf_counter() - start, 6),
                 )
             )
+            if training_score is not None:
+                events[-1]["training_score"] = score
             if all(v == success_return for v in returns):
                 first = execution
                 break

@@ -94,10 +94,17 @@ def one_seed(job):
                 saved = json.loads(path.read_text())
                 assert (
                     saved["cap"],
+                    saved["horizon"],
                     saved["wall_cap"],
                     saved["settings"],
                     saved["variant"],
-                ) == (args.cap, args.seconds, asdict(RUN_SETTINGS[name]), name)
+                ) == (
+                    args.cap,
+                    args.horizon,
+                    args.seconds,
+                    asdict(RUN_SETTINGS[name]),
+                    name,
+                )
                 if name in NEURAL_REPLAY_WINDOWS:
                     assert saved.get("replay_window") == NEURAL_REPLAY_WINDOWS[name]
                 assert path.with_suffix(".jsonl.gz").exists()
@@ -110,7 +117,7 @@ def one_seed(job):
                 "learned_disagreement",
                 seed,
                 args.cap,
-                25,
+                args.horizon,
                 RUN_SETTINGS[name],
                 target_level=2,
                 task=task,
@@ -156,12 +163,15 @@ def main():
         "--variants", nargs="+", choices=RUN_SETTINGS, default=list(VARIANTS)
     )
     parser.add_argument("--cap", type=int, default=4096)
+    parser.add_argument(
+        "--horizon", type=int, default=25, help="Maximum imagined actions per candidate"
+    )
     parser.add_argument("--seconds", type=int, default=600)
     parser.add_argument("--workers", type=int, default=5)
     args = parser.parse_args()
-    if min(args.cap, args.seconds, args.workers) < 1 or len(set(args.seeds)) != len(
-        args.seeds
-    ):
+    if min(args.cap, args.seconds, args.workers, args.horizon) < 1 or len(
+        set(args.seeds)
+    ) != len(args.seeds):
         parser.error("Positive budgets and distinct seeds are required.")
     (args.out / "runs").mkdir(parents=True, exist_ok=True)
     for name in (

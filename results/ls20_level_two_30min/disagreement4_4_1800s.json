@@ -1,0 +1,32 @@
+{
+  "method": "learned_disagreement",
+  "seed": 4,
+  "cap": null,
+  "horizon": 25,
+  "executions": 30688,
+  "first": null,
+  "actions": 2284363,
+  "updates": 3833,
+  "proposed": 491008,
+  "imagined": 491008,
+  "imagined_steps": 5328908,
+  "generator_parameters": 7103,
+  "thinking_seconds": 28.81284,
+  "seconds": 1800.515275,
+  "context_entries": 326911,
+  "variant": "disagreement4",
+  "workers": 1,
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "time_budget_seconds": 1800,
+  "real_action_limit": null,
+  "level2_entries": 44,
+  "longest_execution": 179964,
+  "stop_reasons": {
+    "program_end": 23475,
+    "interpreter_stop": 143,
+    "game_over": 7069,
+    "deadline": 1
+  },
+  "stop_reason": "deadline"
+}
