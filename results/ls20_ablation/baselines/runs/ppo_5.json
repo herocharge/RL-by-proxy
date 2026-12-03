@@ -1,0 +1,1 @@
+{"method": "ppo", "seed": 5, "cap": 2048, "first": null, "executions": 2048, "actions": 7287, "best_return": 0, "updates": 508, "imagined": 0, "reordered_batches": 0, "thinking_seconds": 0, "seconds": 37.686282}

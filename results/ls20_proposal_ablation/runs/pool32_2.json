@@ -1,0 +1,34 @@
+{
+  "method": "learned_disagreement",
+  "seed": 2,
+  "cap": 4096,
+  "horizon": 25,
+  "executions": 4096,
+  "first": null,
+  "actions": 516725,
+  "updates": 509,
+  "proposed": 131072,
+  "imagined": 131072,
+  "imagined_steps": 2449497,
+  "context_entries": 263118,
+  "generator_parameters": 7103,
+  "thinking_seconds": 22.130469,
+  "seconds": 379.87505,
+  "variant": "pool32",
+  "settings": {
+    "families": 16,
+    "completions": 2,
+    "ensemble_size": 5,
+    "history_length": 4,
+    "hidden": 32,
+    "member_rollouts": 0
+  },
+  "wall_cap": 600,
+  "real_action_limit": null,
+  "stop_reasons": {
+    "program_end": 1263,
+    "game_over": 2815,
+    "interpreter_stop": 18
+  },
+  "level2_entries": 14
+}

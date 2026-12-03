@@ -1,0 +1,6 @@
+method,seed,budget,executions,first,first_key,first_corridor,best_distance_with_key,distinct_sequences,actions,unreadable_frames,key,corridor,positive_score,positive_pool,score_abs_error,exact25_truncated,action25_truncated,eligible1,correct1,action1,eligible5,correct5,action5,eligible10,correct10,action10,eligible25,correct25,action25
+random,5,128,128,,,,,37,651,0,0,0,27,117,0.3503543600812219,92,127,99,71,99,11,3,10,10,1,9,6,1,5
+random,5,256,256,,,,,57,1381,0,0,0,64,241,0.8336852042851468,185,255,199,146,199,23,11,22,20,7,19,13,5,12
+random,5,512,512,,348,,7,108,3326,0,2,0,118,484,2.5827380786333114,382,500,373,278,373,55,21,48,45,12,35,33,9,25
+random,5,1024,1024,,348,,6,204,6935,0,5,0,172,867,6.276844578219466,778,999,752,571,752,120,56,108,96,30,80,68,17,56
+random,5,2048,2048,,348,,6,348,15619,0,5,0,236,1516,12.903907709222782,1530,1992,1512,1128,1512,264,142,234,199,62,167,146,35,120

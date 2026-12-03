@@ -1,0 +1,36 @@
+{
+  "method": "learned_disagreement",
+  "seed": 1,
+  "cap": 4096,
+  "horizon": 25,
+  "executions": 4096,
+  "first": null,
+  "actions": 401935,
+  "updates": 509,
+  "proposed": 65536,
+  "imagined": 65536,
+  "imagined_steps": 1016791,
+  "generator_parameters": 7103,
+  "thinking_seconds": 12.789417,
+  "seconds": 279.151303,
+  "world_model_updates": 15891,
+  "world_model_training_examples": 807623,
+  "world_model_parameters": 38170,
+  "variant": "neural_model",
+  "settings": {
+    "families": 8,
+    "completions": 2,
+    "ensemble_size": 5,
+    "history_length": 4,
+    "hidden": 32,
+    "member_rollouts": 0
+  },
+  "wall_cap": 600,
+  "real_action_limit": null,
+  "stop_reasons": {
+    "program_end": 1725,
+    "game_over": 2358,
+    "interpreter_stop": 13
+  },
+  "level2_entries": 1
+}

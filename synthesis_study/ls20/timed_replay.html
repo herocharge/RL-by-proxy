@@ -1,0 +1,151 @@
+<div id="ls20-timed-search">
+  <h2>LS20 search progress</h2>
+  <div class="viz-controls">
+    <label class="form-label">Search time <select class="form-select" id="timed-minute"></select></label>
+    <label class="form-label">Recorded program <select class="form-select" id="timed-run"></select></label>
+  </div>
+  <div class="text-small tabular-nums" id="timed-summary" aria-live="polite"></div>
+  <canvas width="64" height="64" role="img" aria-label="LS20 game screen">LS20 game screen</canvas>
+  <span id="timed-when" class="text-small tabular-nums"></span>
+  <div class="viz-row tabular-nums"><strong id="timed-level"></strong><span id="timed-direction"></span><span id="timed-outcome"></span></div>
+  <label class="form-label tabular-nums" for="timed-action" id="timed-count"></label>
+  <input type="range" class="form-range" id="timed-action" min="0" max="0" value="0" step="1">
+  <div class="viz-row">
+    <button type="button" class="btn btn-primary" id="timed-play">Play</button>
+    <button type="button" class="btn" id="timed-jump">Jump to level 2</button>
+  </div>
+  <details><summary>Program</summary><pre><code id="timed-code"></code></pre></details>
+  <span id="timed-notice" class="sr-only" aria-live="polite"></span>
+  <script type="application/json" id="timed-data">{{REPLAY_DATA}}</script>
+</div>
+<style>
+#ls20-timed-search {display:grid;gap:calc(var(--font-size-base)*.5);min-width:0}
+#ls20-timed-search canvas {display:block;width:min(100%,22rem);height:auto;justify-self:center;image-rendering:pixelated}
+#ls20-timed-search pre {white-space:pre-wrap;overflow-wrap:anywhere}
+#ls20-timed-search strong {font-weight:500}
+</style>
+<script>
+(() => {
+  const root = document.getElementById("ls20-timed-search");
+  const node = name => root.querySelector("#timed-" + name);
+  const data = JSON.parse(node("data").textContent);
+  const bytes = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+  const tiles = bytes(data.tiles), boards = bytes(data.boards);
+  const colors = data.palette.map(s => [1, 3, 5].map(i => parseInt(s.slice(i, i+2), 16)));
+  const canvas = root.querySelector("canvas"), ctx = canvas.getContext("2d"), image = ctx.createImageData(64, 64);
+  const minuteSelect = node("minute"), runSelect = node("run"), slider = node("action");
+  const play = node("play"), jump = node("jump"), fmt = n => n.toLocaleString("en-US");
+  const dirs = ["", "↑ Up", "↓ Down", "← Left", "→ Right"];
+  const ends = {success:"Cleared level 2", game_over:"Game over", program_end:"Program finished",
+                interpreter_stop:"Interpreter stopped", deadline:"Time expired", win:"Game won"};
+  const byId = new Map(data.runs.map(run => [run.n, run]));
+  const minutes = data.minutes.filter(m => m.executions > 0);
+  if (!minutes.length) {
+    node("summary").textContent = "The search ended before its first execution.";
+    for (const control of [minuteSelect, runSelect, slider, play, jump]) control.disabled = true;
+    canvas.hidden = true;
+    return;
+  }
+  let minute, run, step, timer;
+  function option(select, value, label) {
+    const o = document.createElement("option"); o.value = value; o.textContent = label; select.append(o);
+  }
+  for (const m of minutes) option(minuteSelect, m.minute, (m.minute-1) + "–" + m.minute + " min");
+  function pretty(program) {
+    const lines = [], opens = ["m(", "r(", "i(", "e(", "w("], closes = ["m)", "r)", "i)", "e)", "w)"];
+    let depth = 0, line = [];
+    function flush() {
+      if (line.length) { lines.push("  ".repeat(depth) + line.join(" ")); line = []; }
+    }
+    for (const token of program.split(" ")) {
+      if (closes.includes(token)) { flush(); depth = Math.max(0, depth-1); line.push(token); flush(); }
+      else {
+        if (["IF", "IFELSE", "WHILE", "REPEAT", "ELSE"].includes(token)) flush();
+        line.push(token);
+        if (opens.includes(token)) { flush(); depth++; }
+      }
+    }
+    flush(); return lines.join(String.fromCharCode(10));
+  }
+  function draw() {
+    const offset = run.frames[step] * 128;
+    for (let block = 0; block < 64; block++) {
+      const b = offset + 2*block, tile = 64*(boards[b] + 256*boards[b+1]);
+      for (let k = 0; k < 64; k++) {
+        const x = (block%8)*8+k%8, y = (block>>3)*8+(k>>3), pixel = (y*64+x)*4;
+        const color = colors[tiles[tile+k]];
+        image.data[pixel] = color[0]; image.data[pixel+1] = color[1]; image.data[pixel+2] = color[2]; image.data[pixel+3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    const reward = run.jumps.filter(j => j <= step).length, atEnd = step === run.actions.length;
+    node("level").textContent = reward === 2 ? "Both levels cleared" : "Level " + (reward+1);
+    node("direction").textContent = step ? dirs[Number(run.actions[step-1])] : "Reset";
+    node("outcome").textContent = atEnd ? ends[run.end] + " · Return " + reward
+                                : run.jumps.includes(step) ? "+1 · Level cleared" : "";
+    node("count").textContent = "Action " + fmt(step) + " of " + fmt(run.actions.length);
+    canvas.setAttribute("aria-label", "LS20 execution " + run.n + ", " + node("level").textContent + ", action " + step);
+    slider.value = step; play.textContent = timer ? "Pause" : atEnd ? "Replay" : "Play";
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function save() {
+    window.openai?.setWidgetState?.({modelContent:{method:data.method,seed:data.seed,minute:minute.minute,execution:run.n,action:step}})?.catch(() => {});
+  }
+  function selectRun(id, at = 0) {
+    stop(); run = byId.get(Number(id)); runSelect.value = run.n;
+    const seconds = Math.floor(run.elapsed);
+    node("when").textContent = "Execution #" + fmt(run.n) + " recorded at " + Math.floor(seconds/60) + "m " + seconds%60 + "s";
+    step = Math.min(run.actions.length, Math.max(0, Number.isInteger(at) ? at : 0));
+    slider.max = run.actions.length; slider.disabled = !run.actions.length; play.disabled = !run.actions.length;
+    jump.disabled = !run.jumps.length; node("code").textContent = pretty(run.code); draw();
+  }
+  function selectMinute(number, execution, at = 0) {
+    minute = minutes.find(m => m.minute === Number(number)) || minutes[0];
+    minuteSelect.value = minute.minute; runSelect.replaceChildren();
+    const choices = new Map();
+    function add(id, label) {
+      if (id == null) return;
+      choices.set(id, choices.has(id) ? choices.get(id) + " / " + label : label);
+    }
+    add(minute.first, "First"); add(minute.highlight, "Most level-2 actions");
+    for (const [id, label] of [[data.first_entry, "First level-2 entry"], [data.longest, "Longest execution"], [data.winner, "First solution"]]) {
+      if (id != null && id >= minute.first && id < minute.first + minute.executions) add(id, label);
+    }
+    for (const [id, label] of choices) option(runSelect, id, label + " · #" + fmt(id));
+    node("summary").textContent = fmt(minute.executions) + " programs · " + fmt(minute.level2_entries) +
+      " reached level 2 · " + fmt(minute.level2_actions) + " actions there · " + fmt(minute.level2_clears) + " cleared it";
+    selectRun(choices.has(execution) ? execution : minute.highlight, at);
+  }
+  function restore(state) {
+    const s = state?.modelContent ?? state;
+    const firstEntry = byId.get(data.first_entry);
+    const initial = firstEntry && minutes.find(m => firstEntry.n >= m.first && firstEntry.n < m.first + m.executions);
+    const initialStep = firstEntry ? Math.max(0, firstEntry.jumps[0] - 2) : 0;
+    selectMinute(s?.minute ?? initial?.minute ?? minutes[0].minute,
+                 s?.execution ?? firstEntry?.n ?? minutes[0].first,
+                 s?.action ?? initialStep);
+  }
+  minuteSelect.addEventListener("change", () => { selectMinute(minuteSelect.value); save(); });
+  runSelect.addEventListener("change", () => { selectRun(runSelect.value); save(); });
+  slider.addEventListener("input", () => { stop(); step = Number(slider.value); draw(); });
+  slider.addEventListener("change", save);
+  jump.addEventListener("click", () => {
+    stop(); step = run.jumps[0]; draw(); node("notice").textContent = "Entered level 2 on action " + step; save();
+  });
+  play.addEventListener("click", () => {
+    if (timer) { stop(); draw(); save(); return; }
+    if (step === run.actions.length) step = 0;
+    timer = setInterval(() => {
+      step++;
+      if (step === run.actions.length) { stop(); node("notice").textContent = ends[run.end]; save(); }
+      draw();
+    }, 200);
+    draw();
+  });
+  window.addEventListener("pagehide", stop);
+  window.addEventListener("openai:set_globals", e => {
+    if (e.detail?.globals && Object.hasOwn(e.detail.globals, "widgetState")) restore(e.detail.globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>

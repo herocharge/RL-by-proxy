@@ -1,0 +1,31 @@
+{
+  "new_environment_executions": 0,
+  "archived_draws": 65536,
+  "archived_successes": 179,
+  "verified_training_programs": 3747,
+  "bootstrap_seed": 613,
+  "bootstrap_replicates": 20000,
+  "min_success_weight_effective_sample_size": 94.3549242327271,
+  "weight_columns": [
+    "seed_0_up_to_10_updates",
+    "seed_0_last_evaluated_policy",
+    "seed_1_up_to_10_updates",
+    "seed_1_last_evaluated_policy",
+    "seed_2_up_to_10_updates",
+    "seed_2_last_evaluated_policy",
+    "seed_3_up_to_10_updates",
+    "seed_3_last_evaluated_policy",
+    "seed_4_up_to_10_updates",
+    "seed_4_last_evaluated_policy",
+    "seed_5_up_to_10_updates",
+    "seed_5_last_evaluated_policy",
+    "seed_6_up_to_10_updates",
+    "seed_6_last_evaluated_policy",
+    "seed_7_up_to_10_updates",
+    "seed_7_last_evaluated_policy",
+    "seed_8_up_to_10_updates",
+    "seed_8_last_evaluated_policy",
+    "seed_9_up_to_10_updates",
+    "seed_9_last_evaluated_policy"
+  ]
+}

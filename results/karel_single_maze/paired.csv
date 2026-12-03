@@ -1,0 +1,7 @@
+method,control,earlier,tied,later,unknown,same_program_sequence
+model_complete,published_hc,0,10,0,0,10
+model_partial,published_hc,0,10,0,0,10
+reinforce,grammar_prior,3,3,4,0,2
+a2c,grammar_prior,3,3,4,0,2
+ppo,grammar_prior,2,2,6,0,1
+a2c,reinforce,0,10,0,0,10

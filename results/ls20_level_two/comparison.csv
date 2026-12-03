@@ -1,0 +1,7 @@
+method,seeds,seeds_entering,seeds_solving,best,executions,actions,entries,entries_within_25_actions,executions_acting_in_level2,level2_actions,imagined,positive_predicted_pool,positive_predicted_chosen,entry_predicted_positive
+a2c,10,0,0,0,20480,90734,0,0,0,0,0,,,
+reward_only,10,0,0,0,20480,85750,0,0,0,0,327680,0,0,0
+frozen_length,10,2,0,1,20480,1083481,3,2,2,96,327680,0,0,0
+learned_length,10,10,0,1,20480,1867689,24,2,24,823,327680,8,8,0
+disagreement2,10,7,0,1,20480,1247577,20,4,20,1077,327680,7,7,0
+disagreement4,10,10,0,1,20480,1412870,49,8,49,2434,327680,45,45,0

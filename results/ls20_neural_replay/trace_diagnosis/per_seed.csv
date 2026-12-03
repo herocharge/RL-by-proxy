@@ -1,0 +1,16 @@
+method,seed,executions,level2_entries,level2_actions,imagined_candidates,positive_candidate_forecasts,positive_selected_forecasts,real_actions,real_programs_with_sensors,trace_replays,replays_with_level2,level2_actions_in_replayed_traces,fresh_level2_draws,replay_level2_draws,unique_level2_steps_sampled,fresh_level2_member_examples,replay_level2_member_examples,fresh_first_rewards_sampled,replay_first_rewards_sampled
+neural_model,0,4096,3,198,65536,0,0,448852,1839,0,0,0,124,0,124,461,0,3,0
+neural_model,1,4096,1,66,65536,0,0,401935,2401,0,0,0,25,0,25,75,0,0,0
+neural_model,2,4096,2,71,65536,0,0,390087,2039,0,0,0,47,0,47,188,0,2,0
+neural_model,3,4096,0,0,65536,0,0,531395,2069,0,0,0,0,0,0,0,0,0,0
+neural_model,4,4096,0,0,65536,0,0,339194,3156,0,0,0,0,0,0,0,0,0,0
+neural_full_replay,0,4096,1,66,65536,0,0,390708,2017,512,0,0,29,0,29,145,0,0,0
+neural_full_replay,1,4096,6,336,65536,0,0,428330,1748,512,1,66,159,22,176,739,110,2,1
+neural_full_replay,2,4096,1,66,65536,0,0,410682,1871,512,0,0,32,0,32,128,0,0,0
+neural_full_replay,3,4096,5,330,65536,0,0,413916,2077,512,0,0,154,0,154,702,0,2,0
+neural_full_replay,4,4096,4,264,65536,0,0,398832,2159,512,0,0,143,0,143,608,0,2,0
+neural_recent_replay,0,4096,0,0,65536,0,0,540516,1817,512,0,0,0,0,0,0,0,0,0
+neural_recent_replay,1,4096,1,66,65536,0,0,399841,1901,512,0,0,26,0,26,130,0,1,0
+neural_recent_replay,2,4096,6,396,65536,0,0,556413,2145,512,1,66,178,42,196,670,84,1,0
+neural_recent_replay,3,4096,1,66,65536,0,0,397471,1702,512,1,66,40,40,55,160,120,0,1
+neural_recent_replay,4,4096,3,171,65536,0,0,414368,2210,512,0,0,107,0,107,535,0,1,0

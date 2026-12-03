@@ -1,0 +1,12 @@
+{
+  "program": "DEF run m( WHILE c( noMarkersPresent c) w( turnLeft move w) m)",
+  "reward": 1.0,
+  "actions": 134,
+  "successful_cell_moves": 33,
+  "distinct_cells": 28,
+  "final_cell": [
+    7,
+    9
+  ],
+  "real_executions": 1
+}

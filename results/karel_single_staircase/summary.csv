@@ -1,0 +1,8 @@
+method,seeds,successes,median_first,median_wall_seconds,median_best_return,real_executions,repeated_executions
+published_hc,10,9,294.5,1.9634735,1.0,4611,875
+model_complete,10,10,293.0,1.8863059999999998,1.0,4149,771
+model_partial,10,10,249.0,1.9150695,1.0,3223,560
+grammar_prior,10,10,441.0,0.1524585,1.0,4288,939
+reinforce,10,10,257.5,0.11805399999999999,1.0,3829,894
+a2c,10,10,257.5,0.1222635,1.0,3747,857
+ppo,10,8,294.5,0.239152,1.0,55610,36192

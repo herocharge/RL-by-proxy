@@ -22,8 +22,8 @@ BOOTSTRAP_SEED = 613
 DEST = OUTPUT / "solution_probability"
 
 
-def reconstruct(grammar, learner, seed):
-    with gzip.open(OUTPUT / "runs" / f"a2c_{seed}.jsonl.gz", "rt") as handle:
+def reconstruct(grammar, learner, seed, source=OUTPUT):
+    with gzip.open(source / "runs" / f"a2c_{seed}.jsonl.gz", "rt") as handle:
         events = [json.loads(line) for line in handle]
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
@@ -41,7 +41,10 @@ def reconstruct(grammar, learner, seed):
             assert event["updates"] == update
             assert grammar.dsl.parse_node_to_str(program) == event["program"]
         if offset + len(block) == len(events):
-            assert common is not None and all(r == 1 for r in block[-1]["returns"])
+            if source == OUTPUT:
+                assert common is not None and all(r == 1 for r in block[-1]["returns"])
+            elif common is None:
+                common = copy.deepcopy(policy).eval()
             return common, policy.eval(), update, len(events)
         returns = torch.tensor(
             [np.mean(e["returns"]) for e in block], dtype=torch.float32
@@ -60,6 +63,24 @@ def log_probability(policy, batch, indices):
     logits = policy(previous)[0] + batch.priors[indices]
     logp = logits.log_softmax(-1).gather(-1, choices.unsqueeze(-1)).squeeze(-1)
     return logp.masked_fill(~batch.active[indices], 0).double().sum(dim=1)
+
+
+def weigh_successes(grammar, frozen, models, batch, indices, offset):
+    base = log_probability(frozen, batch, indices)
+    sampled = batch.old_logp[indices].masked_fill(~batch.active[indices], 0)
+    torch.testing.assert_close(base, sampled.double().sum(dim=1), rtol=0, atol=1e-5)
+    ratios = torch.stack(
+        [(log_probability(model, batch, indices) - base).exp() for model in models],
+        dim=1,
+    ).tolist()
+    return [
+        dict(
+            draw=offset + i + 1,
+            program=grammar.dsl.parse_node_to_str(batch.programs[i]),
+            weights=w,
+        )
+        for i, w in zip(indices, ratios)
+    ]
 
 
 def evaluate(grammar, tasks, learner, frozen, models):
@@ -84,26 +105,9 @@ def evaluate(grammar, tasks, learner, frozen, models):
             if cache[text]:
                 indices.append(i)
         if indices:
-            base = log_probability(frozen, batch, indices)
-            sampled = batch.old_logp[indices].masked_fill(~batch.active[indices], 0)
-            torch.testing.assert_close(
-                base, sampled.double().sum(dim=1), rtol=0, atol=1e-5
+            successes.extend(
+                weigh_successes(grammar, frozen, models, batch, indices, offset)
             )
-            ratios = torch.stack(
-                [
-                    (log_probability(model, batch, indices) - base).exp()
-                    for model in models
-                ],
-                dim=1,
-            ).tolist()
-            for i, weights in zip(indices, ratios):
-                successes.append(
-                    dict(
-                        draw=offset + i + 1,
-                        program=grammar.dsl.parse_node_to_str(batch.programs[i]),
-                        weights=weights,
-                    )
-                )
     cost = dict(
         draws=DRAWS,
         draw_seed=DRAW_SEED,
@@ -118,7 +122,13 @@ def evaluate(grammar, tasks, learner, frozen, models):
     return successes, cost
 
 
-def summarize(successes, updates, lengths):
+def summarize(
+    successes,
+    updates,
+    lengths,
+    checkpoints=("update_10", "at_discovery"),
+    count_field="original_programs_at_discovery",
+):
     seeds = CONFIG["seeds"]
     # One row per successful draw, including repeats. All other contributions are zero.
     weights = np.array([s["weights"] for s in successes]).reshape(-1, len(seeds), 2)
@@ -127,13 +137,13 @@ def summarize(successes, updates, lengths):
     frozen = n / DRAWS
     per_seed = []
     for i, seed in enumerate(seeds):
-        for j, name in enumerate(("update_10", "at_discovery")):
+        for j, name in enumerate(checkpoints):
             per_seed.append(
                 dict(
                     seed=seed,
                     checkpoint=name,
-                    updates=(COMMON_UPDATE, updates[i])[j],
-                    original_programs_at_discovery=lengths[i],
+                    updates=(min(COMMON_UPDATE, updates[i]), updates[i])[j],
+                    **{count_field: lengths[i]},
                     frozen_probability=frozen,
                     a2c_probability=rates[i, j],
                     relative_change=rates[i, j] / frozen - 1,
@@ -162,7 +172,7 @@ def summarize(successes, updates, lengths):
         ]
     change = rates.mean(axis=0) - frozen
     summary = []
-    for j, name in enumerate(("update_10", "at_discovery")):
+    for j, name in enumerate(checkpoints):
         row = dict(
             checkpoint=name,
             seeds=len(seeds),

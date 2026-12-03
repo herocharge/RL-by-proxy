@@ -1,6 +1,10 @@
 # RL by Proxy
 
-[Experiment record](EXPERIMENTS.md) · [Sokoban and Karel synthesis comparison](results/synthesis_comparison/report.md)
+The project asks how many real executions it takes to find the first successful program on **one fixed instance**. Every candidate starts from exactly the same state and faces the same goal. Each optimizer seed starts search from scratch. Trace-based credit assignment is one possible way to save executions. The archived Karel studies introduce a separate four-start success criterion.
+
+[Single-instance staircase results](results/karel_single_staircase/report.md) · [Checkpoint report](reports/rl-by-proxy-checkpoint.md) · [Experiment record](EXPERIMENTS.md)
+
+## Earlier cross-instance study
 
 Amortized construction of exploit-chaining playbooks: a learner is trained in
 simulation and, given cheap reconnaissance of a new target, constructs a

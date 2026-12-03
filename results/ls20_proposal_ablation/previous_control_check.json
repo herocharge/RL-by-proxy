@@ -1,0 +1,13 @@
+{
+  "seed": 4,
+  "matched_executions": 4096,
+  "fields": [
+    "program",
+    "choice",
+    "trace",
+    "imagined_scores",
+    "imagined_rewards",
+    "imagined_lengths"
+  ],
+  "additional_game_executions": 0
+}

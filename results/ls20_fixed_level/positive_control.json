@@ -1,0 +1,9 @@
+{
+  "reference": "https://arcprize.org/replay/d5ad9777-6ff7-46df-a12f-03aa518f47c1",
+  "program": "DEF run m( REPEAT R=4 r( action1 r) REPEAT R=3 r( action3 r) action2 action1 REPEAT R=3 r( action4 r) REPEAT R=3 r( action1 r) m)",
+  "depth": 2,
+  "sequence": 6,
+  "tokens": 26,
+  "actions": 15,
+  "success": true
+}

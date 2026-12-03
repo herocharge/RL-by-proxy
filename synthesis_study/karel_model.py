@@ -20,12 +20,15 @@ def sensors(env):
 
 
 class Model:
-    def __init__(self):
+    def __init__(self, history_length=2):
+        if history_length < 1:
+            raise ValueError("history_length must be positive")
+        self.history_length = history_length
         self.tables = defaultdict(Counter)
         self.initial = {}
 
     def keys(self, history, obs, act):
-        for length in range(min(2, len(history)), -1, -1):
+        for length in range(min(self.history_length, len(history)), -1, -1):
             yield (history[-length:] if length else (), obs, act)
 
     def predict(self, history, obs, act):
@@ -40,7 +43,7 @@ class Model:
         for before, action, after, reward, done in records:
             for k in self.keys(history, before, action):
                 self.tables[k][after, reward, done] += 1
-            history = (history + ((before, action),))[-2:]
+            history = (history + ((before, action),))[-self.history_length:]
 
 
 @dataclass(frozen=True)
@@ -88,18 +91,19 @@ class Imagined:
         if result is None:
             self.crash()
             return
-        self.history = (self.history + ((self.obs, name),))[-2:]
+        self.history = (self.history + ((self.obs, name),))[-self.model.history_length:]
         self.obs, reward, self.done = result
         self.value += reward
         self.done = self.done or self.steps >= self.max_steps
 
 
 class Ranker:
-    def __init__(self, cfg, seed, mode, dsl):
+    def __init__(self, cfg, seed, mode, dsl, imagined_env=Imagined):
         self.model = Model()
         self.cfg = cfg
         self.mode = mode
         self.dsl = dsl
+        self.imagined_env = imagined_env
         self.rng = random.Random(seed + 14009)
         self.used = 0.0
         self.rollouts = 0
@@ -112,7 +116,7 @@ class Ranker:
     def score(self, program):
         total = 0.0
         for obs in self.model.initial.values():
-            env = Imagined(self.model, obs, self.cfg["imagined_horizon"])
+            env = self.imagined_env(self.model, obs, self.cfg["imagined_horizon"])
             for _ in program.run_generator(env):
                 if env.done:
                     break

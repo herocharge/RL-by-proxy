@@ -1,0 +1,1 @@
+{"method": "grammar_prior", "seed": 2, "cap": 2048, "first": null, "executions": 2048, "actions": 14092, "best_return": 0, "updates": 0, "imagined": 0, "reordered_batches": 0, "thinking_seconds": 0, "seconds": 25.361364}

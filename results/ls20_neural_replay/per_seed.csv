@@ -1,0 +1,16 @@
+method,seed,executions,first_clear,stop,best_return,actions,wall_seconds,replays,world_model_updates,imagined,entries,level2_actions
+neural_model,0,4096,,execution_budget,1,448852,380.087489,0,15945,65536,3,198
+neural_full_replay,0,4096,,execution_budget,1,390708,250.129086,512,17623,65536,1,66
+neural_recent_replay,0,4096,,execution_budget,0,540516,387.835854,512,18005,65536,0,0
+neural_model,1,4096,,execution_budget,1,401935,279.151303,0,15891,65536,1,66
+neural_full_replay,1,4096,,execution_budget,1,428330,262.06785,512,17820,65536,6,336
+neural_recent_replay,1,4096,,execution_budget,1,399841,223.48109,512,17782,65536,1,66
+neural_model,2,4096,,execution_budget,1,390087,214.913698,0,15848,65536,2,71
+neural_full_replay,2,4096,,execution_budget,1,410682,263.664773,512,17421,65536,1,66
+neural_recent_replay,2,4096,,execution_budget,1,556413,429.311534,512,17811,65536,6,396
+neural_model,3,4096,,execution_budget,0,531395,556.757028,0,15905,65536,0,0
+neural_full_replay,3,4096,,execution_budget,1,413916,282.68037,512,17575,65536,5,330
+neural_recent_replay,3,4096,,execution_budget,1,397471,196.370283,512,17718,65536,1,66
+neural_model,4,4096,,execution_budget,0,339194,194.258798,0,15528,65536,0,0
+neural_full_replay,4,4096,,execution_budget,1,398832,250.139741,512,17433,65536,4,264
+neural_recent_replay,4,4096,,execution_budget,1,414368,267.969518,512,17739,65536,3,171

@@ -1,0 +1,1 @@
+{"method": "length", "seed": 5, "cap": 2048, "horizon": 25, "executions": 2048, "first": null, "actions": 109410, "updates": 0, "proposed": 32768, "imagined": 32768, "imagined_steps": 108758, "thinking_seconds": 0.817209, "seconds": 70.694479}

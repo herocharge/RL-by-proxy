@@ -57,7 +57,7 @@ class Tap:
         return value
 
 
-def one(cls, params, cfg, method, seed, tmp, timer=None, record=None):
+def one(cls, params, cfg, method, seed, tmp, timer=None, record=None, task_envs=None):
     import torch
     from prog_policies.karel import KarelDSL, KarelEnvironment
 
@@ -128,6 +128,12 @@ def one(cls, params, cfg, method, seed, tmp, timer=None, record=None):
         if timer:
             timer.wait_for_candidate()
 
+    if task_envs is None:
+        if starts != list(range(len(starts))):
+            raise ValueError(
+                "Supply task instances for nonconsecutive native task seeds"
+            )
+        task_envs = runner.task_envs
     runner.task_envs = [
         Tap(
             task,
@@ -135,10 +141,10 @@ def one(cls, params, cfg, method, seed, tmp, timer=None, record=None):
             log,
             timer.begin_candidate if timer and start == starts[0] else None,
         )
-        for start, task in zip(starts, runner.task_envs)
+        for start, task in zip(starts, task_envs, strict=True)
     ]
-    if starts != list(range(len(starts))) or PROTOCOL["cap"] % len(starts):
-        raise ValueError("invalid panel or cap")
+    if timer is None and PROTOCOL["cap"] % len(starts):
+        raise ValueError("execution cap must admit whole candidates")
     start_time = time.perf_counter()
     try:
         if timer:

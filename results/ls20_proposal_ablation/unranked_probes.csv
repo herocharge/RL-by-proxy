@@ -1,0 +1,11 @@
+method,seed,checkpoint,executions,entries,clears,entries_on_unseen_programs,unique_programs,unique_action_sequences,real_actions,unseen_entry_paths,unseen_full_paths
+control,0,3072,512,0,0,0,492,481,46096,0,0
+rewarded_programs,0,3072,512,8,0,8,512,510,69246,8,8
+control,1,3072,512,1,0,1,498,486,52642,1,1
+rewarded_programs,1,3072,512,15,0,15,448,429,63170,15,15
+control,2,3072,512,0,0,0,504,498,62127,0,0
+rewarded_programs,2,3072,512,3,0,3,512,511,70147,3,3
+control,3,3072,512,1,0,1,492,481,56403,1,1
+rewarded_programs,3,3072,512,7,0,7,512,502,55432,7,7
+control,4,3072,512,2,0,2,502,498,60525,2,2
+rewarded_programs,4,3072,512,16,0,16,504,504,70584,16,16

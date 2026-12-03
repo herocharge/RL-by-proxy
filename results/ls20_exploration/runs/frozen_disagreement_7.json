@@ -1,0 +1,1 @@
+{"method": "frozen_disagreement", "seed": 7, "cap": 512, "horizon": 25, "executions": 512, "first": null, "actions": 11010, "updates": 0, "proposed": 8192, "imagined": 8192, "imagined_steps": 27327, "thinking_seconds": 0.196519, "seconds": 10.319275}

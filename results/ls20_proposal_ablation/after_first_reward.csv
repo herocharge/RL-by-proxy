@@ -1,0 +1,6 @@
+seed,first_entry,matched_subsequent_executions,control_entries,imitation_entries,control_distinct_sequences,imitation_distinct_sequences
+0,1349,512,1,1,1,1
+1,1235,512,2,1,2,1
+2,1290,512,1,3,1,3
+3,1084,512,1,2,1,2
+4,1875,512,1,9,1,9

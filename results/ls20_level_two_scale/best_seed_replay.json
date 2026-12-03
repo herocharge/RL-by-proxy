@@ -1,0 +1,365 @@
+{
+  "method": "disagreement4",
+  "seed": 4,
+  "search_executions": 8192,
+  "level2_entries": 39,
+  "level2_actions": 2030,
+  "selection": "Most entries into level 2 across the 60 searches; most distinct avatar squares on level 2 among the 39 entries in this seed. Count the entry square.",
+  "featured_execution": 4402,
+  "post_study_replay_executions": 39,
+  "post_study_replay_actions": 3555,
+  "all_full_traces_matched_archive": true,
+  "executions": [
+    {
+      "execution": 1910,
+      "level1_completion_action": 19,
+      "level2_actions": 66,
+      "distinct_level2_squares": 14,
+      "total_actions": 85,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 2554,
+      "level1_completion_action": 28,
+      "level2_actions": 66,
+      "distinct_level2_squares": 15,
+      "total_actions": 94,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 2874,
+      "level1_completion_action": 20,
+      "level2_actions": 66,
+      "distinct_level2_squares": 9,
+      "total_actions": 86,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 2881,
+      "level1_completion_action": 30,
+      "level2_actions": 66,
+      "distinct_level2_squares": 11,
+      "total_actions": 96,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 2979,
+      "level1_completion_action": 84,
+      "level2_actions": 16,
+      "distinct_level2_squares": 6,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 3136,
+      "level1_completion_action": 36,
+      "level2_actions": 64,
+      "distinct_level2_squares": 9,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 3309,
+      "level1_completion_action": 44,
+      "level2_actions": 56,
+      "distinct_level2_squares": 15,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 3346,
+      "level1_completion_action": 33,
+      "level2_actions": 66,
+      "distinct_level2_squares": 8,
+      "total_actions": 99,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 3405,
+      "level1_completion_action": 32,
+      "level2_actions": 66,
+      "distinct_level2_squares": 10,
+      "total_actions": 98,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 3502,
+      "level1_completion_action": 30,
+      "level2_actions": 66,
+      "distinct_level2_squares": 15,
+      "total_actions": 96,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 3620,
+      "level1_completion_action": 42,
+      "level2_actions": 58,
+      "distinct_level2_squares": 9,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 3963,
+      "level1_completion_action": 26,
+      "level2_actions": 66,
+      "distinct_level2_squares": 14,
+      "total_actions": 92,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4116,
+      "level1_completion_action": 29,
+      "level2_actions": 66,
+      "distinct_level2_squares": 8,
+      "total_actions": 95,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4147,
+      "level1_completion_action": 42,
+      "level2_actions": 58,
+      "distinct_level2_squares": 8,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 4212,
+      "level1_completion_action": 28,
+      "level2_actions": 66,
+      "distinct_level2_squares": 14,
+      "total_actions": 94,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4235,
+      "level1_completion_action": 31,
+      "level2_actions": 66,
+      "distinct_level2_squares": 15,
+      "total_actions": 97,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4391,
+      "level1_completion_action": 30,
+      "level2_actions": 66,
+      "distinct_level2_squares": 4,
+      "total_actions": 96,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4402,
+      "level1_completion_action": 27,
+      "level2_actions": 66,
+      "distinct_level2_squares": 16,
+      "total_actions": 93,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4436,
+      "level1_completion_action": 20,
+      "level2_actions": 66,
+      "distinct_level2_squares": 14,
+      "total_actions": 86,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4705,
+      "level1_completion_action": 88,
+      "level2_actions": 12,
+      "distinct_level2_squares": 3,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 4710,
+      "level1_completion_action": 34,
+      "level2_actions": 57,
+      "distinct_level2_squares": 10,
+      "total_actions": 91,
+      "end": "Program ended",
+      "game_return": 1
+    },
+    {
+      "execution": 4810,
+      "level1_completion_action": 23,
+      "level2_actions": 66,
+      "distinct_level2_squares": 8,
+      "total_actions": 89,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4868,
+      "level1_completion_action": 25,
+      "level2_actions": 66,
+      "distinct_level2_squares": 4,
+      "total_actions": 91,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4911,
+      "level1_completion_action": 37,
+      "level2_actions": 63,
+      "distinct_level2_squares": 8,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 4968,
+      "level1_completion_action": 23,
+      "level2_actions": 66,
+      "distinct_level2_squares": 13,
+      "total_actions": 89,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 4997,
+      "level1_completion_action": 35,
+      "level2_actions": 65,
+      "distinct_level2_squares": 8,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 5016,
+      "level1_completion_action": 61,
+      "level2_actions": 39,
+      "distinct_level2_squares": 7,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 5022,
+      "level1_completion_action": 65,
+      "level2_actions": 35,
+      "distinct_level2_squares": 4,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 5042,
+      "level1_completion_action": 29,
+      "level2_actions": 66,
+      "distinct_level2_squares": 7,
+      "total_actions": 95,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 5100,
+      "level1_completion_action": 41,
+      "level2_actions": 59,
+      "distinct_level2_squares": 10,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 5240,
+      "level1_completion_action": 43,
+      "level2_actions": 57,
+      "distinct_level2_squares": 7,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 5297,
+      "level1_completion_action": 31,
+      "level2_actions": 13,
+      "distinct_level2_squares": 6,
+      "total_actions": 44,
+      "end": "Program ended",
+      "game_return": 1
+    },
+    {
+      "execution": 5305,
+      "level1_completion_action": 97,
+      "level2_actions": 3,
+      "distinct_level2_squares": 2,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    },
+    {
+      "execution": 5926,
+      "level1_completion_action": 44,
+      "level2_actions": 6,
+      "distinct_level2_squares": 6,
+      "total_actions": 50,
+      "end": "Program ended",
+      "game_return": 1
+    },
+    {
+      "execution": 6085,
+      "level1_completion_action": 80,
+      "level2_actions": 7,
+      "distinct_level2_squares": 7,
+      "total_actions": 87,
+      "end": "Program ended",
+      "game_return": 1
+    },
+    {
+      "execution": 6177,
+      "level1_completion_action": 21,
+      "level2_actions": 18,
+      "distinct_level2_squares": 6,
+      "total_actions": 39,
+      "end": "Program ended",
+      "game_return": 1
+    },
+    {
+      "execution": 6345,
+      "level1_completion_action": 25,
+      "level2_actions": 66,
+      "distinct_level2_squares": 14,
+      "total_actions": 91,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 6533,
+      "level1_completion_action": 16,
+      "level2_actions": 66,
+      "distinct_level2_squares": 15,
+      "total_actions": 82,
+      "end": "Game over",
+      "game_return": 1
+    },
+    {
+      "execution": 7244,
+      "level1_completion_action": 76,
+      "level2_actions": 24,
+      "distinct_level2_squares": 7,
+      "total_actions": 100,
+      "end": "100-action cap",
+      "game_return": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+seed,execution,first_reward_action,earlier_start_prefix,steps_with_familiar_inputs,predicted_return
+0,1349,83,6,59,0.0
+1,1235,121,4,100,0.0
+2,1290,70,4,49,0.0
+3,1084,30,17,23,0.0
+4,1875,85,5,56,0.0

@@ -1,0 +1,111 @@
+{
+  "task": "StairClimberSparse",
+  "task_seed": 1,
+  "env_args": {
+    "env_height": 12,
+    "env_width": 12,
+    "crashable": false,
+    "leaps_behaviour": true
+  },
+  "start_row_column": [
+    5,
+    6
+  ],
+  "facing": "east",
+  "marker_row_column": [
+    1,
+    10
+  ],
+  "board_sha256": "6326442ca6c9b1b61ecbc166864eb98b949561e1ad02b050072618975877309d",
+  "source_revision": "983905892c012a153330d805b8bff53a0f81a1c6",
+  "policy_gradient": {
+    "task": "StairClimberSparse",
+    "methods": [
+      "grammar_prior",
+      "reinforce",
+      "a2c",
+      "ppo"
+    ],
+    "starts": [
+      1
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "seconds": 10,
+    "max_depth": 4,
+    "max_sequence": 6,
+    "max_tokens": 45,
+    "embedding": 16,
+    "hidden": 32,
+    "batch_programs": 16,
+    "learning_rate": 0.001,
+    "discount": 1.0,
+    "gae_lambda": 0.95,
+    "reinforce_ema": 0.95,
+    "entropy_weight": 0.001,
+    "value_weight": 0.5,
+    "max_grad_norm": 0.5,
+    "ppo_clip": 0.2,
+    "ppo_epochs": 4,
+    "checkpoints": [
+      100,
+      250,
+      500,
+      1000,
+      2000
+    ]
+  },
+  "hill": {
+    "revision": "983905892c012a153330d805b8bff53a0f81a1c6",
+    "paper_configs": [
+      "01",
+      "02",
+      "03"
+    ],
+    "starts": [
+      1
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "neighbors": 10,
+    "methods": [
+      "published_hc",
+      "model_complete",
+      "model_partial"
+    ],
+    "thinking_seconds": 4.0,
+    "completions": 2,
+    "imagined_horizon": 100,
+    "min_executed_programs": 3
+  },
+  "methods": [
+    "published_hc",
+    "model_complete",
+    "model_partial",
+    "grammar_prior",
+    "reinforce",
+    "a2c",
+    "ppo"
+  ],
+  "stopping_seconds": 10.0
+}

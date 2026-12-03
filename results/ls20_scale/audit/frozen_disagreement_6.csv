@@ -1,0 +1,6 @@
+method,seed,budget,executions,first,first_key,first_corridor,best_distance_with_key,distinct_sequences,actions,unreadable_frames,key,corridor,positive_score,positive_pool,score_abs_error,exact25_truncated,action25_truncated,eligible1,correct1,action1,eligible5,correct5,action5,eligible10,correct10,action10,eligible25,correct25,action25
+frozen_disagreement,6,128,128,,68,,6,71,2380,0,4,0,71,80,2.4943041518540503,63,123,111,82,111,40,15,40,28,5,27,25,3,23
+frozen_disagreement,6,256,256,,68,,5,135,4639,0,5,0,136,145,5.2558832341173884,126,245,211,151,211,85,36,84,62,13,58,46,6,39
+frozen_disagreement,6,512,512,,68,,5,256,9916,0,10,0,237,246,8.92282071613896,262,483,429,311,429,193,94,186,135,32,122,104,14,86
+frozen_disagreement,6,1024,1024,,68,,5,431,18429,0,14,0,379,388,13.12742867981828,585,964,830,603,830,347,172,331,253,77,226,186,29,154
+frozen_disagreement,6,2048,2048,,68,,5,799,39338,0,29,0,768,777,28.80120634469095,1149,1919,1671,1180,1671,716,353,672,526,148,462,399,50,331

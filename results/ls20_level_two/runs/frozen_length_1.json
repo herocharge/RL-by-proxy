@@ -1,0 +1,1 @@
+{"method": "frozen_length_reward", "seed": 1, "cap": 2048, "horizon": 25, "executions": 2048, "first": null, "actions": 105920, "updates": 0, "proposed": 32768, "imagined": 32768, "imagined_steps": 108720, "context_entries": 8586, "generator_parameters": 7103, "thinking_seconds": 1.089123, "seconds": 94.540945, "variant": "frozen_length"}

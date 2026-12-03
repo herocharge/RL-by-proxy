@@ -16,7 +16,7 @@ CONFIG = json.loads(Path(__file__).with_name("settings.json").read_text())
 OUTPUT = OUT.parent / "karel_policy_gradients"
 
 
-def run(grammar, tasks, method, seed, cfg, learner):
+def run(grammar, tasks, method, seed, cfg, learner, *, success_return=1.0):
     torch.manual_seed(seed)
     generator = torch.Generator().manual_seed(seed)
     policy = learner.ActorCritic(len(grammar.templates), cfg)
@@ -29,12 +29,17 @@ def run(grammar, tasks, method, seed, cfg, learner):
     first = None
     start = time.perf_counter()
     deadline = start + cfg["seconds"]
-    while time.perf_counter() < deadline and first is None:
+    max_programs = (
+        cfg["execution_cap"] // len(tasks) if "execution_cap" in cfg else float("inf")
+    )
+    while (
+        time.perf_counter() < deadline and first is None and len(events) < max_programs
+    ):
         batch = learner.sample(policy, grammar, cfg["batch_programs"], generator)
         sampled += len(batch.programs)
         rewards = []
         for program in batch.programs:
-            if time.perf_counter() >= deadline:
+            if time.perf_counter() >= deadline or len(events) >= max_programs:
                 break
             returns = [float(t.evaluate_program(program)) for t in tasks]
             reward = sum(returns) / len(tasks)
@@ -51,10 +56,14 @@ def run(grammar, tasks, method, seed, cfg, learner):
                     seconds=round(time.perf_counter() - start, 6),
                 )
             )
-            if all(v == 1.0 for v in returns):
+            if all(v == success_return for v in returns):
                 first = execution
                 break
-        if len(rewards) != len(batch.programs) or first is not None:
+        if (
+            len(rewards) != len(batch.programs)
+            or first is not None
+            or len(events) >= max_programs
+        ):
             break
         batches += 1
         if method == "grammar_prior":

@@ -1,0 +1,1 @@
+{"method": "learned_disagreement", "seed": 1, "cap": 512, "horizon": 25, "executions": 512, "first": null, "actions": 11859, "updates": 61, "proposed": 8192, "imagined": 8192, "imagined_steps": 33569, "thinking_seconds": 0.203947, "seconds": 10.906784}

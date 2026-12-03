@@ -38,7 +38,10 @@ class Batch:
 
 
 @torch.no_grad()
-def sample(policy, grammar, count, generator):
+def sample(policy, grammar, count, generator, *, paired_prefix=0, siblings=2):
+    """When requested, groups of siblings share their first grammar choices."""
+    if paired_prefix and (siblings < 1 or count % siblings):
+        raise ValueError("The number of samples must be a multiple of the group size")
     trees = [Construction(grammar) for _ in range(count)]
     previous = torch.full((count, 1), policy.bos, dtype=torch.long)
     hidden = None
@@ -53,6 +56,8 @@ def sample(policy, grammar, count, generator):
         logits, value, hidden = policy(previous, hidden)
         logp = (logits[:, 0] + prior).log_softmax(dim=-1)
         action = torch.multinomial(logp.exp(), 1, generator=generator)
+        if len(choices) < paired_prefix:
+            action = action[::siblings].repeat_interleave(siblings, dim=0)
         for t, i in zip(trees, action.flatten().tolist()):
             if t.holes:
                 t.extend(i)
@@ -93,7 +98,7 @@ def advantages(batch, returns, method, baseline, cfg):
     return adv, adv + batch.old_value
 
 
-def update(policy, optimizer, batch, adv, target, method, cfg):
+def update(policy, optimizer, batch, adv, target, method, cfg, *, auxiliary_loss=None):
     bos = torch.full_like(batch.choices[:, :1], policy.bos)
     previous = torch.cat([bos, batch.choices[:, :-1]], dim=1)
     logits, value, _ = policy(previous)
@@ -113,6 +118,8 @@ def update(policy, optimizer, batch, adv, target, method, cfg):
         batch.active
     ]
     loss = -objective.mean() - cfg["entropy_weight"] * entropy.mean()
+    if auxiliary_loss is not None:
+        loss = loss + auxiliary_loss
     if target is not None:
         loss = loss + cfg["value_weight"] * F.mse_loss(
             value[batch.active], target[batch.active]

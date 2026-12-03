@@ -1,0 +1,1 @@
+{"method": "reinforce", "seed": 4, "cap": 2048, "first": null, "executions": 2048, "actions": 8850, "best_return": 0, "updates": 127, "imagined": 0, "reordered_batches": 0, "thinking_seconds": 0, "seconds": 22.246057}

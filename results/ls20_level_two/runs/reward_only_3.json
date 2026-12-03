@@ -1,0 +1,1 @@
+{"method": "predicted_reward", "seed": 3, "cap": 2048, "horizon": 25, "executions": 2048, "first": null, "actions": 8511, "updates": 253, "proposed": 32768, "imagined": 32768, "imagined_steps": 78720, "context_entries": 5701, "generator_parameters": 7103, "thinking_seconds": 0.649794, "seconds": 38.189004, "variant": "reward_only"}

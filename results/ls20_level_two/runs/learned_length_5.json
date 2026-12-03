@@ -1,0 +1,1 @@
+{"method": "learned_length_reward", "seed": 5, "cap": 2048, "horizon": 25, "executions": 2048, "first": null, "actions": 187785, "updates": 253, "proposed": 32768, "imagined": 32768, "imagined_steps": 612266, "context_entries": 13156, "generator_parameters": 7103, "thinking_seconds": 4.363134, "seconds": 136.266332, "variant": "learned_length"}

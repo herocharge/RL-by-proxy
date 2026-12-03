@@ -1,0 +1,1 @@
+{"method": "model_partial", "seed": 3, "cap": 512, "first": null, "executions": 512, "actions": 5159, "best_return": 0, "updates": null, "imagined": 841, "reordered_batches": 0, "thinking_seconds": 0.026001, "seconds": 9.388578}

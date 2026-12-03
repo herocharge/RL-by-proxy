@@ -1,0 +1,1 @@
+{"method": "a2c", "seed": 5, "cap": 2048, "first": null, "executions": 2048, "actions": 8948, "best_return": 0, "updates": 127, "imagined": 0, "reordered_batches": 0, "thinking_seconds": 0, "seconds": 39.177367}
