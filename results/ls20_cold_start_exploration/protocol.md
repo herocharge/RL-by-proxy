@@ -26,3 +26,14 @@ out=results/ls20_cold_start_exploration
 ```
 
 The audits use zero game executions. They regenerate the complete proposal batches from seed 0, recompute the exploration bonus after renaming every action and sensor bit, reconstruct the policy updates, and compare the generated program text to every deployment in the corresponding archive.
+
+## Separate world-model follow-up
+
+After both direct searches ended, their combined search time was 1,293.4 seconds. Allocate a further 500 seconds to one cold-start seed-0 search using the existing disagreement4 world model and the cyclic grammar. This is a follow-up selected after the direct results, outside the initial two-arm comparison. Use one worker, no real action or execution cap, 16 candidates, the original 25-action imagination horizon and the existing score and updates. All five transition tables and the constructor start empty or freshly initialized. No direct-search data are passed to this run. The three structural choices forced by the cyclic grammar occupy the original three-choice shared prefix, so siblings share no learned choice by construction. Require the same separate fresh-reset verification for a success.
+
+```sh
+"$py" -m synthesis_study.ls20.timed_level_two --source "$game" --upstream "$grammar" \
+  --seed 0 --seconds 500 --cyclic-grammar --stream-traces --out "$out/proxy_0"
+"$py" -m synthesis_study.ls20.audit_timed_choices \
+  "$out/proxy_0/cyclic_disagreement4_0_500s.json" --upstream "$grammar"
+```

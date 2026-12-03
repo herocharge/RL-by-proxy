@@ -1,0 +1,20 @@
+{
+  "executions": 8192,
+  "real_actions": 1091569,
+  "short_programs": 2199,
+  "entries": 28,
+  "level_two_actions": 1848,
+  "visits_past_66": 0,
+  "max_tokens": 45,
+  "max_depth": 4,
+  "stop_reasons": {
+    "program_end": 3496,
+    "interpreter_stop": 77,
+    "game_over": 4619
+  },
+  "first_entry": 2899,
+  "first_clear": null,
+  "longest_level_two_visit": 66,
+  "longest_visit_execution": 2899,
+  "new_environment_executions": 0
+}

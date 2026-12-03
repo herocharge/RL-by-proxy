@@ -109,6 +109,11 @@ def main():
     parser.add_argument("--seed", type=int, default=4)
     parser.add_argument("--out", type=Path, default=DEST)
     parser.add_argument(
+        "--cyclic-grammar",
+        action="store_true",
+        help="Use the cyclic subset of the original DSL",
+    )
+    parser.add_argument(
         "--stream-traces",
         action="store_true",
         help="Write completed traces and a level-2 entry table during search",
@@ -120,13 +125,19 @@ def main():
     torch.set_num_interop_threads(1)
     game = load_game(args.source)
     args.out.mkdir(parents=True, exist_ok=True)
-    dest = args.out / f"disagreement4_{args.seed}_{args.seconds}s"
+    prefix = "cyclic_disagreement4" if args.cyclic_grammar else "disagreement4"
+    dest = args.out / f"{prefix}_{args.seed}_{args.seconds}s"
     with ExitStack() as stack:
         stack.enter_context(release(args.upstream))
         from ..policy_search import learner
         from ..policy_search.grammar import Grammar
 
         dsl = make_dsl()
+        grammar_class = Grammar
+        if args.cyclic_grammar:
+            from .cold_start_grammar import CyclicGrammar
+
+            grammar_class = CyclicGrammar
         writer = None
         if args.stream_traces:
             archive = stack.enter_context(dest.with_suffix(".jsonl.gz").open("xb"))
@@ -138,7 +149,7 @@ def main():
         method, settings = METHODS["disagreement4"]
         events, row = run(
             game,
-            Grammar(dsl, CONFIG),
+            grammar_class(dsl, CONFIG),
             learner,
             method,
             args.seed,
@@ -164,6 +175,8 @@ def main():
         stop_reasons=dict(Counter(e["stop_reason"] for e in events)),
         stop_reason="success" if row["first"] else "deadline",
     )
+    if args.cyclic_grammar:
+        row["grammar"] = "cyclic"
     tmp = dest.with_suffix(".tmp")
     if not args.stream_traces:
         with gzip.open(tmp, "wt") as file:

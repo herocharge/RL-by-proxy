@@ -33,7 +33,12 @@ def audit(summary):
     torch.manual_seed(seed)
     draws = torch.Generator().manual_seed(seed)
     ties = random.Random(seed + 101)
-    grammar = Grammar(make_dsl(), CONFIG)
+    grammar_class = Grammar
+    if meta.get("grammar") == "cyclic":
+        from .cold_start_grammar import CyclicGrammar
+
+        grammar_class = CyclicGrammar
+    grammar = grammar_class(make_dsl(), CONFIG)
     _, settings = METHODS[meta["variant"]]
     model = Ensemble(seed + 907, settings.ensemble_size, settings.history_length)
     actor = learner.ActorCritic(

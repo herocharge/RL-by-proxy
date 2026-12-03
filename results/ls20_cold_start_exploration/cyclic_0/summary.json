@@ -1,0 +1,22 @@
+{
+  "arm": "cyclic",
+  "seed": 0,
+  "executions": 8192,
+  "real_actions": 1089690,
+  "official_returns": {
+    "0": 8143,
+    "1": 49
+  },
+  "first_entry": 2343,
+  "first_clear": null,
+  "confirmed": false,
+  "verification_executions": 0,
+  "verification_actions": 0,
+  "seconds": 547.1040769580286,
+  "max_seconds": 900,
+  "max_executions": 8192,
+  "real_action_limit": null,
+  "updates": 256,
+  "distinct_transition_keys": 1340,
+  "stop_reason": "executions"
+}

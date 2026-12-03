@@ -1,0 +1,22 @@
+{
+  "arm": "grammar",
+  "seed": 0,
+  "executions": 8192,
+  "real_actions": 1091569,
+  "official_returns": {
+    "0": 8164,
+    "1": 28
+  },
+  "first_entry": 2899,
+  "first_clear": null,
+  "confirmed": false,
+  "verification_executions": 0,
+  "verification_actions": 0,
+  "seconds": 746.2690663749818,
+  "max_seconds": 900,
+  "max_executions": 8192,
+  "real_action_limit": null,
+  "updates": 256,
+  "distinct_transition_keys": 1284,
+  "stop_reason": "executions"
+}
